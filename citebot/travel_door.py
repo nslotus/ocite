@@ -326,6 +326,15 @@ def _travel_modules():
     return places, lookup
 
 
+def register_available() -> bool:
+    """True when the private travel register can be imported (it is not part of the public repo)."""
+    try:
+        _travel_modules()
+    except ImportError:
+        return False
+    return True
+
+
 def _parse(text: str) -> _Parsed | str:
     raw = " ".join((text or "").split())
     if not raw:

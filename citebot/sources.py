@@ -117,8 +117,16 @@ def source_notice(jurisdiction: str, instrument_id: str | None = None) -> str:
     attribution = (licence.get("attribution") or "").strip()
     if attribution and attribution.split(",")[0].strip() not in notice:
         notice = f"{notice} Source: {attribution}.".strip()
-    extra = _notice_extra(jurisdiction, instrument_id)
+    extra = " ".join(part for part in (_notice_extra(jurisdiction, instrument_id), _text_note(jurisdiction, instrument_id)) if part)
     return f"{notice} {extra}".strip() if extra else notice
+
+
+def _text_note(jurisdiction: str, instrument_id: str | None) -> str:
+    """A caveat about the held text itself (registry key text_note), shown with the notice."""
+    from citebot import jurisdictions
+
+    listed = jurisdictions.instrument(instrument_id, jurisdiction) if instrument_id else None
+    return str(listed.extra.get("text_note", "")).strip() if listed is not None else ""
 
 
 def _notice_extra(jurisdiction: str, instrument_id: str | None) -> str:

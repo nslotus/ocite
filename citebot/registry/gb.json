@@ -67,7 +67,8 @@
    "scope": "UK GDPR: personal data, data subject rights, controllers and processors, transfers abroad, as retained in UK law",
    "unit": "Article",
    "cite_id": "Regulation (EU) 2016/679 as retained",
-   "notice_extra": "Based on Regulation (EU) 2016/679, EUR-Lex (eur-lex.europa.eu), © European Union, CC BY 4.0; amended for UK law by legislation.gov.uk."
+   "notice_extra": "Based on Regulation (EU) 2016/679, EUR-Lex (eur-lex.europa.eu), © European Union, CC BY 4.0; amended for UK law by legislation.gov.uk.",
+   "text_note": "The source text still reads \"the Commission\" in places where the UK regulator is the Commissioner: legislation.gov.uk has a pending substitution (SI 2026/386) not yet applied to it. Read \"Commission\" in the Commissioner's sense and check the current text."
   },
   {
    "native_id": "ukpga-2018-12",

@@ -10,7 +10,9 @@ import tempfile
 import unittest
 from unittest import mock
 
-from citebot.travel_door import TripReply, answer
+from citebot.travel_door import TripReply, answer, register_available
+
+_NEEDS_REGISTER = unittest.skipUnless(register_available(), "the private travel register is not available")
 
 _CLOSING = "It is not a finding that the trip is allowed."
 
@@ -23,6 +25,7 @@ def _without_disclaimer(body: str) -> str:
 # Jev calls the door counts go to a scratch counter, never data/jev_cache.db.
 _JEV_CACHE = os.path.join(tempfile.gettempdir(), f"onfile-test-jev-{os.getpid()}.db")
 
+@_NEEDS_REGISTER
 class TravelDoorTest(unittest.TestCase):
     """The fixed-form reader in code. Jev is kept out so these stay offline."""
 
@@ -100,6 +103,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
+@_NEEDS_REGISTER
 class JevSwitchTest(unittest.TestCase):
     """The door asks the register for Jev only when TYPESAFE_API_KEY is set. No network here."""
 
@@ -144,6 +148,7 @@ def _jev_reads(origin: str, destination: str, mode: str = "not_stated"):
     return call
 
 
+@_NEEDS_REGISTER
 class JevReadTest(unittest.TestCase):
     def _answer(self, text: str, call) -> TripReply:
         from citebot import travel_door

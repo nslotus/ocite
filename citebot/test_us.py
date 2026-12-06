@@ -160,6 +160,16 @@ class CitationTests(unittest.TestCase):
         self.assertEqual(sources._notice_extra("GB", "ukpga-2018-12"), "")  # DPA 2018 is UK text only
         self.assertEqual(sources._notice_extra("US", "usc-26"), "")
 
+    def test_uk_gdpr_notice_flags_the_pending_commissioner_edit(self):
+        from citebot import sources
+
+        note = sources._text_note("GB", "eur-2016-679")
+        self.assertIn("Commissioner", note)
+        self.assertIn("SI 2026/386", note)
+        self.assertEqual(sources._text_note("GB", "ukpga-2018-12"), "")
+        self.assertEqual(sources._text_note("US", "usc-26"), "")
+        self.assertIn("Commissioner", sources.source_notice("GB", "eur-2016-679"))
+
     def test_licences_are_public_domain_and_checked(self):
         from citebot.ingest import registry
 

@@ -362,6 +362,9 @@ class JevCostTest(_Packs):
     def test_trip_jev_calls_are_counted_and_stop_at_the_cap(self) -> None:
         from citebot import travel_door
 
+        if not travel_door.register_available():
+            self.skipTest("the private travel register is not available")
+
         _places, lookup = travel_door._travel_modules()
         import jev_match
 
