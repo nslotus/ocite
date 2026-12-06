@@ -1,0 +1,13 @@
+NATIVE: SA-1
+TITLE: Sample Act on Example Matters
+SHORT: Sample Act
+DATE: 2026-01-01
+LANG: en
+FETCHED: 2026-11-24T00:00:00Z
+URL: https://example.invalid/onfile/sample-act
+
+Article 1 Purpose
+This Act exists only to test the On File ingest pipeline. It is not law.
+
+Article 2 Definitions
+1. In this Act, a sample is a fixture used in tests. 2. A fixture is never offered for sale.

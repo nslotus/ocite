@@ -1,0 +1,402 @@
+{
+ "jurisdiction": "tr",
+ "code": "TR",
+ "name": "Türkiye",
+ "adjective": "Turkish",
+ "law_noun": "Turkish law",
+ "source_name": "mevzuat.gov.tr",
+ "licence": "tr-mevzuat",
+ "languages": {
+  "bg": "Bulgarian",
+  "cs": "Czech",
+  "da": "Danish",
+  "de": "German",
+  "el": "Greek",
+  "en": "English",
+  "es": "Spanish",
+  "et": "Estonian",
+  "fi": "Finnish",
+  "fr": "French",
+  "ga": "Irish",
+  "hr": "Croatian",
+  "hu": "Hungarian",
+  "it": "Italian",
+  "lt": "Lithuanian",
+  "lv": "Latvian",
+  "mt": "Maltese",
+  "nl": "Dutch",
+  "pl": "Polish",
+  "pt": "Portuguese",
+  "ro": "Romanian",
+  "sk": "Slovak",
+  "sl": "Slovenian",
+  "sv": "Swedish",
+  "tr": "Turkish"
+ },
+ "official_languages": [
+  "tr"
+ ],
+ "language_note": "No English translation held.",
+ "article_label": "madde",
+ "id_label": "Law No. {id}",
+ "official_title": {
+  "template": "{title}, Law No. {id}"
+ },
+ "lead": "This is Turkish law: {label} of the {act}.",
+ "lead_fallback": "This is Turkish law: {label} of the {act}.",
+ "body_style": "mevzuat",
+ "heading_style": "as_printed",
+ "anchor_urls": false,
+ "equivalent_with": null,
+ "translations": {},
+ "explain": false,
+ "id_style": "law_number",
+ "cite_priority": 0,
+ "empty_text_is_repealed": false,
+ "search_stem": true,
+ "detect": {
+  "names": [
+   "turkey",
+   "türkiye",
+   "turkiye",
+   "turkish"
+  ],
+  "codes": [
+   "TR"
+  ],
+  "regulators": [
+   "MASAK",
+   "BDDK",
+   "SPK",
+   "KVKK"
+  ]
+ },
+ "note": "Instruments: native_id, short_name, aliases (lower-case names a person can type; an unknown name is a miss), articles_kept (optional: hold only these), mode ('full' holds the text; 'link_only' shows a free card with the official link, never priced), official_url, required, max_age_days, scope (English, for Jev's act filter), keywords (optional, query-side: an English word also searches these words). Turkish acts held in Turkish only (the official language). Names a person can type map to the law number; an unknown name is a miss. keywords are query-side only: an English word in a question also searches the Turkish words listed for it.",
+ "instruments": [
+  {
+   "native_id": "6362",
+   "short_name": "SPKn",
+   "aliases": [
+    "spkn",
+    "6362",
+    "capital markets law",
+    "sermaye piyasasi kanunu",
+    "sermaye piyasası kanunu"
+   ],
+   "mode": "full",
+   "official_url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6362.pdf",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "SPKn, Turkish Capital Markets Law No. 6362: capital market instruments, issuers, investment firms, crowdfunding, and since Law No. 7518 (2024) crypto-asset service providers, custody of crypto-assets and related offences",
+   "title_en": "Capital Markets Law (Law No. 6362)",
+   "amended_by": "Law No. 7518 of 26 June 2024 added the crypto-asset provisions (Art. 35/B, 35/C, 99/A, 99/B, 109/A, 110/A, 110/B, 115/A, Provisional Art. 11) and amended Art. 3, 13, 46, 99, 101, 103 and 130, as the '(Ek/Değişik: 26/6/2024-7518/...)' markers in the consolidated text show.",
+   "expect_articles": [
+    "35b",
+    "35c",
+    "99a",
+    "99b",
+    "109a",
+    "110a",
+    "110b",
+    "115a",
+    "gecici_11"
+   ],
+   "keywords": {
+    "crypto": [
+     "kripto",
+     "varlık",
+     "varlıkların"
+    ],
+    "cryptoasset": [
+     "kripto",
+     "varlık"
+    ],
+    "custody": [
+     "saklama",
+     "saklanması",
+     "cüzdan"
+    ],
+    "wallet": [
+     "cüzdan"
+    ],
+    "provider": [
+     "sağlayıcı",
+     "sağlayıcıları",
+     "sağlayıcılar"
+    ],
+    "capital": [
+     "sermaye"
+    ],
+    "securities": [
+     "menkul",
+     "kıymet",
+     "kıymetler"
+    ],
+    "prospectus": [
+     "izahname"
+    ],
+    "fund": [
+     "fon",
+     "fonları",
+     "yatırım"
+    ],
+    "crowdfunding": [
+     "kitle",
+     "fonlama"
+    ],
+    "manipulation": [
+     "manipülasyon",
+     "piyasa",
+     "dolandırıcılığı"
+    ],
+    "issuer": [
+     "ihraççı",
+     "ihraççılar"
+    ]
+   }
+  },
+  {
+   "native_id": "5549",
+   "short_name": "MASAK Law",
+   "aliases": [
+    "masak law",
+    "masak",
+    "5549",
+    "aml law turkey",
+    "suc gelirlerinin aklanmasinin onlenmesi hakkinda kanun"
+   ],
+   "mode": "full",
+   "official_url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5549.pdf",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "MASAK Law, Turkish Law No. 5549 on Prevention of Laundering Proceeds of Crime: obliged parties, customer identification, suspicious transaction reports to MASAK, record keeping",
+   "title_en": "Law on Prevention of Laundering Proceeds of Crime (Law No. 5549)",
+   "keywords": {
+    "laundering": [
+     "aklanması",
+     "aklama",
+     "gelirlerinin"
+    ],
+    "money": [
+     "aklanması",
+     "suç"
+    ],
+    "suspicion": [
+     "şüpheli",
+     "bildirim",
+     "bildirimi"
+    ],
+    "suspicious": [
+     "şüpheli",
+     "bildirim"
+    ],
+    "report": [
+     "bildirim",
+     "bildirimi",
+     "bildirmek"
+    ],
+    "reported": [
+     "bildirim",
+     "bildirilir"
+    ],
+    "customer": [
+     "müşteri",
+     "müşterinin",
+     "tanınması",
+     "kimlik"
+    ],
+    "identification": [
+     "kimlik",
+     "tespiti",
+     "tanınması"
+    ],
+    "kept": [
+     "muhafaza",
+     "saklama"
+    ],
+    "keep": [
+     "muhafaza",
+     "saklama"
+    ],
+    "records": [
+     "muhafaza",
+     "kayıt"
+    ],
+    "terrorism": [
+     "terörün",
+     "finansmanı"
+    ]
+   }
+  },
+  {
+   "native_id": "6698",
+   "short_name": "KVKK",
+   "aliases": [
+    "kvkk",
+    "kvk",
+    "6698",
+    "kvk kanunu",
+    "turkish data protection law",
+    "kisisel verilerin korunmasi kanunu",
+    "kişisel verilerin korunması kanunu"
+   ],
+   "mode": "full",
+   "official_url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "KVKK, Turkish Law No. 6698 on the Protection of Personal Data: processing conditions, explicit consent, data subject rights, transfers abroad, data controllers",
+   "title_en": "Law on the Protection of Personal Data (Law No. 6698)",
+   "keywords": {
+    "personal": [
+     "kişisel"
+    ],
+    "data": [
+     "veri",
+     "verilerin",
+     "veriler"
+    ],
+    "privacy": [
+     "kişisel",
+     "verilerin",
+     "korunması"
+    ],
+    "deleted": [
+     "silinmesi",
+     "yok",
+     "anonim"
+    ],
+    "delete": [
+     "silinmesi",
+     "silme"
+    ],
+    "deletion": [
+     "silinmesi",
+     "silme"
+    ],
+    "erasure": [
+     "silinmesi",
+     "yok"
+    ],
+    "consent": [
+     "rıza",
+     "rızası",
+     "açık"
+    ],
+    "abroad": [
+     "yurt",
+     "dışına",
+     "aktarılması"
+    ],
+    "transfer": [
+     "aktarılması",
+     "aktarım"
+    ],
+    "controller": [
+     "sorumlusu",
+     "sorumlusunun"
+    ],
+    "rights": [
+     "hakları"
+    ],
+    "access": [
+     "öğrenme",
+     "başvuru"
+    ]
+   }
+  },
+  {
+   "native_id": "6493",
+   "short_name": "Payments Law",
+   "aliases": [
+    "payments law",
+    "payment law",
+    "6493",
+    "odeme hizmetleri kanunu",
+    "ödeme hizmetleri kanunu"
+   ],
+   "mode": "full",
+   "official_url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6493.pdf",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Payments Law, Turkish Law No. 6493: payment and securities settlement systems, payment services, payment institutions and electronic money institutions",
+   "title_en": "Law on Payment and Securities Settlement Systems, Payment Services and Electronic Money Institutions (Law No. 6493)",
+   "keywords": {
+    "payment": [
+     "ödeme"
+    ],
+    "payments": [
+     "ödeme"
+    ],
+    "emoney": [
+     "elektronik",
+     "para"
+    ],
+    "electronic": [
+     "elektronik"
+    ],
+    "institution": [
+     "kuruluşu",
+     "kuruluşları",
+     "kuruluşların"
+    ],
+    "settlement": [
+     "mutabakat"
+    ],
+    "wallet": [
+     "cüzdan"
+    ]
+   }
+  },
+  {
+   "native_id": "5411",
+   "short_name": "Banking Law",
+   "aliases": [
+    "banking law",
+    "bankacilik kanunu",
+    "bankacılık kanunu",
+    "5411"
+   ],
+   "mode": "full",
+   "official_url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5411.pdf",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Banking Law, Turkish Law No. 5411: licensing and operation of banks, deposits, loans, bank secrecy, the BDDK",
+   "title_en": "Banking Law (Law No. 5411)",
+   "keywords": {
+    "bank": [
+     "banka",
+     "bankalar",
+     "bankacılık"
+    ],
+    "banking": [
+     "bankacılık"
+    ],
+    "deposit": [
+     "mevduat"
+    ],
+    "loan": [
+     "kredi"
+    ],
+    "credit": [
+     "kredi"
+    ],
+    "secrecy": [
+     "sır",
+     "sırrı"
+    ],
+    "confidentiality": [
+     "sır",
+     "sırrı"
+    ],
+    "licence": [
+     "izin",
+     "faaliyet"
+    ],
+    "license": [
+     "izin",
+     "faaliyet"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+  "topics": [
+    {
+      "id": "privacy",
+      "label": "🔒 Privacy",
+      "questions": [
+        {"text": "customer wants their data deleted", "kind": "search"},
+        {"text": "what must a privacy notice tell the customer", "kind": "search"},
+        {"text": "can personal data be sent abroad", "kind": "search"},
+        {"text": "how long can customer data be kept", "kind": "search"},
+        {"text": "who must answer an access request", "kind": "search"}
+      ]
+    },
+    {
+      "id": "crypto",
+      "label": "🪙 Crypto (MiCA/DLT)",
+      "questions": [
+        {"text": "who may issue a crypto-asset to the public", "kind": "search"},
+        {"text": "what is a stablecoin", "kind": "search"},
+        {"text": "what does DORA require of an ICT provider", "kind": "search"},
+        {"text": "which crypto transfers must name the payer", "kind": "search"},
+        {"text": "what is a DLT trading venue", "kind": "search"}
+      ]
+    },
+    {
+      "id": "aml",
+      "label": "🔎 AML",
+      "questions": [
+        {"text": "when must a suspicion of money laundering be reported", "kind": "search"},
+        {"text": "who is a financial intermediary for AML", "kind": "search"},
+        {"text": "what is customer due diligence", "kind": "search"},
+        {"text": "what records must be kept for AML", "kind": "search"},
+        {"text": "who supervises AML in Switzerland", "kind": "search"}
+      ]
+    },
+    {
+      "id": "payments",
+      "label": "💳 Payments",
+      "questions": [
+        {"text": "what information must a payment service provider give", "kind": "search"},
+        {"text": "when can a payer stop a payment", "kind": "search"},
+        {"text": "what is strong customer authentication", "kind": "search"},
+        {"text": "who may issue electronic money", "kind": "search"},
+        {"text": "what is a payment account", "kind": "search"}
+      ]
+    },
+    {
+      "id": "investment",
+      "label": "📈 Investment services",
+      "questions": [
+        {"text": "what is a retail client", "kind": "search"},
+        {"text": "what must investment advice disclose", "kind": "search"},
+        {"text": "what is a prospectus", "kind": "search"},
+        {"text": "who needs a licence to manage a fund", "kind": "search"},
+        {"text": "what is best execution", "kind": "search"}
+      ]
+    },
+    {
+      "id": "travel",
+      "label": "🧳 Travel",
+      "questions": [
+        {"text": "cheese from CH to IT by road", "kind": "trip"},
+        {"text": "is it illegal to flush after 10pm to CH", "kind": "trip"},
+        {"text": "cash from CH to FR by air", "kind": "trip"},
+        {"text": "pet from CH to DE by road", "kind": "trip"},
+        {"text": "ibuprofen from CH to IT by road", "kind": "trip"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "schema": {
+    "table": "crosswalk",
+    "columns": [
+      "eu_instrument",
+      "eu_article",
+      "ch_instrument",
+      "ch_article",
+      "status",
+      "note"
+    ],
+    "status": [
+      "verified",
+      "unverified"
+    ],
+    "empty_article": "An empty article means the pair is the two acts, not two article numbers."
+  },
+  "pairs": [
+    {
+      "eu_instrument": "32016R0679",
+      "eu_article": "",
+      "ch_instrument": "235.1",
+      "ch_article": "",
+      "status": "verified",
+      "note": "The GDPR and the Swiss FADP are the two data-protection acts in this pack. An article of one is not the text of the other."
+    },
+    {
+      "eu_instrument": "32016R0679",
+      "eu_article": "17",
+      "ch_instrument": "235.1",
+      "ch_article": "6",
+      "status": "verified",
+      "note": "Checked against FADP Art. 6 para. 4, which requires destruction or anonymisation once the data are no longer required, and Art. 6 para. 5, which requires deletion of incorrect data. The FADP has no article titled right to erasure."
+    },
+    {
+      "eu_instrument": "32016R0679",
+      "eu_article": "17",
+      "ch_instrument": "235.1",
+      "ch_article": "32",
+      "status": "verified",
+      "note": "Checked against FADP Art. 32 para. 2 let. c: a claimant can ask that personal data be deleted or destroyed. That is a civil claim, not an automatic erasure right."
+    },
+    {
+      "eu_instrument": "32015L0849",
+      "eu_article": "",
+      "ch_instrument": "955.0",
+      "ch_article": "",
+      "status": "verified",
+      "note": "Directive 2015/849 and the Swiss AML Act are the AML pair in this pack. Article numbers do not line up."
+    },
+    {
+      "eu_instrument": "32015L0849",
+      "eu_article": "33",
+      "ch_instrument": "955.0",
+      "ch_article": "9",
+      "status": "verified",
+      "note": "Checked against both texts in the pack on 2026-11-16, read by Claude, not by a human reviewer. Article 33(1) requires obliged entities to inform the FIU on their own initiative where they know, suspect or have reasonable grounds to suspect that funds are the proceeds of criminal activity or are related to terrorist financing, and to answer FIU requests. GwG Art. 9 para. 1 requires a financial intermediary to report without delay to the Money Laundering Reporting Office when it knows or has a founded suspicion that assets in the business relationship are linked to listed offences, stem from a felony or qualified tax offence, are controlled by a criminal or terrorist organisation, or serve terrorist financing, and when it breaks off negotiations on that ground. The triggers are listed differently and the Swiss duty has no FIU-request limb."
+    },
+    {
+      "eu_instrument": "32014L0065",
+      "eu_article": "",
+      "ch_instrument": "950.1",
+      "ch_article": "",
+      "status": "unverified",
+      "note": "Unverified. FIDLEG is the Swiss financial-services act often discussed next to MiFID II. It is not MiFID II."
+    },
+    {
+      "eu_instrument": "32023R1114",
+      "eu_article": "",
+      "ch_instrument": "954.1",
+      "ch_article": "",
+      "status": "unverified",
+      "note": "Unverified. FinIA licenses portfolio managers, trustees, fund managers and securities firms. Switzerland has no act that matches MiCA; FinIA is one of several Swiss acts read next to MiCA's CASP rules. It is not MiCA."
+    },
+    {
+      "eu_instrument": "32023R1114",
+      "eu_article": "",
+      "ch_instrument": "952.0",
+      "ch_article": "1b",
+      "status": "unverified",
+      "note": "Unverified. BankA Art. 1b is the Swiss fintech licence for accepting public deposits of up to CHF 100 million, or crypto-based assets designated by the Federal Council, without investing them or paying interest. There is no Swiss MiCA counterpart; this article is one piece that is often discussed next to it."
+    },
+    {
+      "eu_instrument": "32023R1114",
+      "eu_article": "",
+      "ch_instrument": "958.1",
+      "ch_article": "",
+      "status": "unverified",
+      "note": "Unverified. FMIA Arts. 73a to 73f cover DLT trading facilities. Switzerland has no act that matches MiCA. This is one of the Swiss acts read next to it."
+    },
+    {
+      "eu_instrument": "32023R1114",
+      "eu_article": "",
+      "ch_instrument": "220",
+      "ch_article": "973d",
+      "status": "unverified",
+      "note": "Unverified. CO Art. 973d defines the ledger-based security (Registerwertrecht), the Swiss private-law basis for tokenised rights. MiCA regulates crypto-asset issuers and service providers, not the private-law form of a token, so this is not a matching rule."
+    },
+    {
+      "eu_instrument": "32022R0858",
+      "eu_article": "",
+      "ch_instrument": "958.1",
+      "ch_article": "",
+      "status": "unverified",
+      "note": "Unverified. FMIA Arts. 73a to 73f set up the DLT trading facility. The DLT Pilot Regime is a time-limited EU sandbox for DLT market infrastructures. The article pairs have not been checked by hand."
+    },
+    {
+      "eu_instrument": "32015L2366",
+      "eu_article": "",
+      "ch_instrument": "952.0",
+      "ch_article": "1b",
+      "status": "unverified",
+      "note": "Unverified. Switzerland has no payment-services act that matches PSD2. BankA Art. 1b, the fintech licence, is the provision usually read next to it."
+    },
+    {
+      "eu_instrument": "32015L2366",
+      "eu_article": "",
+      "ch_instrument": "955.0",
+      "ch_article": "",
+      "status": "unverified",
+      "note": "Unverified. Swiss payment providers are generally subject to the GwG as financial intermediaries. That is an AML duty, not a payment-services regime like PSD2."
+    },
+    {
+      "eu_instrument": "32009L0110",
+      "eu_article": "",
+      "ch_instrument": "952.0",
+      "ch_article": "1b",
+      "status": "unverified",
+      "note": "Unverified. Switzerland has no e-money act. BankA Art. 1b, the fintech licence, is the provision usually read next to the E-Money Directive. It is not EMD2."
+    },
+    {
+      "eu_instrument": "32023R1113",
+      "eu_article": "4",
+      "ch_instrument": "955.033.0",
+      "ch_article": "10",
+      "status": "unverified",
+      "note": "Unverified. TFR Art. 4 lists the payer and payee information that must accompany a transfer of funds. AMLO-FINMA Art. 10 (Angaben bei Zahlungsaufträgen) sets the Swiss duty to include payer and beneficiary details in payment orders. Its scope and data fields differ."
+    },
+    {
+      "eu_instrument": "32023R1113",
+      "eu_article": "14",
+      "ch_instrument": "955.033.0",
+      "ch_article": "10",
+      "status": "unverified",
+      "note": "Unverified. TFR Art. 14 applies the information duty to transfers of crypto-assets. FINMA Guidance 02/2019 applies AMLO-FINMA Art. 10 to blockchain transfers. That guidance is a FINMA publication, not an act, and is not in the pack."
+    },
+    {
+      "eu_instrument": "32024R1624",
+      "eu_article": "",
+      "ch_instrument": "955.3",
+      "ch_article": "",
+      "status": "unverified",
+      "note": "Unverified. AMLR Arts. 51 to 67 cover the identification of beneficial owners and the duties of legal entities, trustees and nominees to hold beneficial-ownership information (Art. 63). The TJPG sets up the Swiss beneficial-owner register and the reporting duties of legal entities. The article pairs have not been checked."
+    },
+    {
+      "eu_instrument": "32014L0065",
+      "eu_article": "",
+      "ch_instrument": "954.1",
+      "ch_article": "",
+      "status": "unverified",
+      "note": "Unverified. MiFID II covers both conduct rules and the authorisation of investment firms. In Switzerland, conduct sits in FinSA and the licensing of securities firms and portfolio managers sits in FinIA. FinIA is not MiFID II."
+    },
+    {
+      "eu_instrument": "32014L0065",
+      "eu_article": "",
+      "ch_instrument": "958.1",
+      "ch_article": "",
+      "status": "unverified",
+      "note": "Unverified. FMIA regulates trading venues and market infrastructure. In the EU these rules are split between MiFID II and MiFIR, and MiFIR is not in the pack. FMIA is not MiFID II."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "citebot"
+version = "1.0.0"
+description = "Name the held EU, Swiss, UK or US article, with its version date and source. Not a compliance opinion."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Developers",
+    "Topic :: Text Processing",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "python-multipart>=0.0.12",
+    "pypdf>=5",
+    "httpx>=0.27",
+]
+
+[project.urls]
+Repository = "https://github.com/nslotus/ocite"
+
+[project.optional-dependencies]
+ingest = ["beautifulsoup4>=4.12"]  # only for reading SSO pages when building a pack
+
+[project.scripts]
+citebot = "citebot.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["citebot*"]
+
+[tool.setuptools.package-data]
+# The registry, licences and concept files are read at import. Without them an installed
+# package cannot load its jurisdictions. The law pack (data/pack.db) is never packaged.
+citebot = ["*.json", "registry/*.json"]

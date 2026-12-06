@@ -1,0 +1,201 @@
+{
+ "jurisdiction": "us",
+ "code": "US",
+ "name": "United States",
+ "adjective": "US",
+ "law_noun": "US federal law",
+ "source_name": "uscode.house.gov and ecfr.gov",
+ "licence": "us-usc",
+ "languages": {
+  "en": "English"
+ },
+ "official_languages": [
+  "en"
+ ],
+ "language_note": "",
+ "article_label": "§ {n}",
+ "id_label": "{id}",
+ "official_title": {
+  "template": "{title}"
+ },
+ "lead": "This is US federal law: {label} of the {act}.",
+ "lead_fallback": "This is US federal law: {label} of the {act}.",
+ "body_style": "lines",
+ "heading_style": "as_printed",
+ "anchor_urls": false,
+ "equivalent_with": "",
+ "translations": {},
+ "explain": true,
+ "id_style": "us",
+ "cite_priority": 5,
+ "empty_text_is_repealed": false,
+ "search_stem": false,
+ "detect": {
+  "names": [
+   "united states",
+   "america"
+  ],
+  "codes": [
+   "US",
+   "USA"
+  ],
+  "regulators": [
+   "IRS",
+   "SEC",
+   "CFIUS",
+   "FinCEN",
+   "OFAC",
+   "CFTC"
+  ]
+ },
+ "note": "US federal law, public domain (17 U.S.C. 105). native_id is usc-<title> (OLRC USLM XML, only the sections in articles_kept) or cfr-<title>-<part> (eCFR XML, the whole part); the article is the section number, and for a CFR part the number after the part (800.241 -> 241, label from the instrument's 'label'). Typed as '26 USC 1202', '26 U.S.C. § 1202', 'IRC 1202', '31 CFR 800.241'. Widen articles_kept to hold more of a title.",
+ "instruments": [
+  {
+   "native_id": "usc-26",
+   "short_name": "IRC",
+   "aliases": [
+    "irc",
+    "internal revenue code",
+    "tax code",
+    "26 usc",
+    "26 u.s.c."
+   ],
+   "mode": "full",
+   "official_url": "https://uscode.house.gov/browse/prelim@title26",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "Internal Revenue Code (Title 26, United States Code)",
+   "scope": "US Internal Revenue Code: tax rates, withholding on foreign persons, sovereign exemption, research credit, qualified small business stock, FATCA reporting, definitions",
+   "cite_id": "26 U.S.C.",
+   "articles_kept": [
+    "11",
+    "41",
+    "174A",
+    "871",
+    "881",
+    "892",
+    "1202",
+    "1441",
+    "1442",
+    "1445",
+    "1471..1474",
+    "7701"
+   ]
+  },
+  {
+   "native_id": "cfr-31-800",
+   "short_name": "31 CFR 800",
+   "aliases": [
+    "31 cfr 800",
+    "cfius regulations",
+    "cfius regs",
+    "cfius"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ecfr.gov/current/title-31/part-800",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "CFIUS regulations: Part 800, Title 31 CFR (investments in the United States by foreign persons)",
+   "scope": "US CFIUS regulations: covered transactions, foreign investment in US businesses, sensitive personal data, critical technology",
+   "cite_id": "31 C.F.R. Part 800",
+   "label": "§ 800.{n}"
+  },
+  {
+   "native_id": "usc-31",
+   "short_name": "BSA",
+   "aliases": [
+    "bsa",
+    "bank secrecy act",
+    "31 usc",
+    "31 u.s.c.",
+    "aml act"
+   ],
+   "mode": "full",
+   "official_url": "https://uscode.house.gov/browse/prelim@title31",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "Bank Secrecy Act (Title 31, United States Code, sections 5311-5336)",
+   "scope": "US Bank Secrecy Act: anti-money-laundering programs, suspicious activity and currency transaction reports, recordkeeping, penalties, FinCEN",
+   "cite_id": "31 U.S.C.",
+   "articles_kept": [
+    "5311..5336"
+   ]
+  },
+  {
+   "native_id": "usc-15",
+   "short_name": "US securities laws",
+   "aliases": [
+    "15 usc",
+    "15 u.s.c.",
+    "securities act",
+    "exchange act",
+    "securities exchange act",
+    "investment company act",
+    "advisers act"
+   ],
+   "mode": "full",
+   "official_url": "https://uscode.house.gov/browse/prelim@title15",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "US securities laws in Title 15, United States Code (Securities Act 1933 and Trust Indenture Act, sections 77a-77bbbb; Exchange Act 1934 and SIPA, sections 78a-78lll; Investment Company Act 1940, section 80a; Investment Advisers Act 1940, section 80b)",
+   "scope": "US securities laws: public offerings, registration and exemptions, insider trading and fraud (Rule 10b-5 basis), broker-dealers, exchanges, funds and investment advisers",
+   "cite_id": "15 U.S.C.",
+   "articles_kept": [
+    "77*",
+    "78*",
+    "80a*",
+    "80b*"
+   ]
+  },
+  {
+   "native_id": "cfr-31-1010",
+   "short_name": "31 CFR 1010",
+   "aliases": [
+    "31 cfr 1010",
+    "fincen rules",
+    "fincen regulations"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ecfr.gov/current/title-31/part-1010",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "FinCEN general provisions: Part 1010, Title 31 CFR (Bank Secrecy Act regulations: definitions, reports, recordkeeping)",
+   "scope": "US FinCEN Bank Secrecy Act rules: definitions, currency transaction reports, recordkeeping, travel rule, customer due diligence, special measures",
+   "cite_id": "31 C.F.R. Part 1010",
+   "label": "§ 1010.{n}"
+  },
+  {
+   "native_id": "cfr-31-1022",
+   "short_name": "31 CFR 1022",
+   "aliases": [
+    "31 cfr 1022",
+    "msb rules"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ecfr.gov/current/title-31/part-1022",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "Money services businesses: Part 1022, Title 31 CFR (FinCEN rules for money transmitters and virtual currency exchangers)",
+   "scope": "US FinCEN rules for money services businesses: registration, AML programs, suspicious activity reports, money transmitters",
+   "cite_id": "31 C.F.R. Part 1022",
+   "label": "§ 1022.{n}"
+  },
+  {
+   "native_id": "cfr-31-1023",
+   "short_name": "31 CFR 1023",
+   "aliases": [
+    "31 cfr 1023"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ecfr.gov/current/title-31/part-1023",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "Broker-dealers in securities: Part 1023, Title 31 CFR (FinCEN rules)",
+   "scope": "US FinCEN rules for broker-dealers in securities: AML programs, customer identification, suspicious activity reports",
+   "cite_id": "31 C.F.R. Part 1023",
+   "label": "§ 1023.{n}"
+  }
+ ],
+ "suffix_upper": true,
+ "hyphen_digits": true
+}

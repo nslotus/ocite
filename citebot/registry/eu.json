@@ -1,0 +1,328 @@
+{
+ "jurisdiction": "eu",
+ "code": "EU",
+ "name": "European Union",
+ "adjective": "EU",
+ "law_noun": "EU law",
+ "source_name": "EUR-Lex",
+ "licence": "eurlex-2011-833",
+ "languages": {
+  "bg": "Bulgarian",
+  "cs": "Czech",
+  "da": "Danish",
+  "de": "German",
+  "el": "Greek",
+  "en": "English",
+  "es": "Spanish",
+  "et": "Estonian",
+  "fi": "Finnish",
+  "fr": "French",
+  "ga": "Irish",
+  "hr": "Croatian",
+  "hu": "Hungarian",
+  "it": "Italian",
+  "lt": "Lithuanian",
+  "lv": "Latvian",
+  "mt": "Maltese",
+  "nl": "Dutch",
+  "pl": "Polish",
+  "pt": "Portuguese",
+  "ro": "Romanian",
+  "sk": "Slovak",
+  "sl": "Slovenian",
+  "sv": "Swedish",
+  "tr": "Turkish"
+ },
+ "official_languages": [
+  "bg",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "en",
+  "es",
+  "et",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "pl",
+  "pt",
+  "ro",
+  "sk",
+  "sl",
+  "sv"
+ ],
+ "language_note": "",
+ "article_label": "Article {n}",
+ "id_label": "CELEX {id}",
+ "official_title": {
+  "cut": "^(.*?\\(E[UC]\\)\\s*(?:No\\s*)?\\d+/\\d+)",
+  "max": 90
+ },
+ "lead": "This is EU law: {heading}.",
+ "lead_fallback": "This is EU law: {short} {label}.",
+ "body_style": "eurlex",
+ "heading_style": "as_printed",
+ "anchor_urls": false,
+ "equivalent_with": "ch",
+ "translations": {},
+ "explain": true,
+ "id_style": "celex",
+ "cite_priority": 1,
+ "empty_text_is_repealed": false,
+ "search_stem": false,
+ "detect": {
+  "names": [
+   "european union"
+  ],
+  "codes": [
+   "EU"
+  ],
+  "regulators": [
+   "ESMA",
+   "EBA",
+   "EIOPA",
+   "ECB"
+  ]
+ },
+ "note": "Instruments: native_id, short_name, aliases (lower-case names a person can type; an unknown name is a miss), articles_kept (optional: hold only these), mode ('full' holds the text; 'link_only' shows a free card with the official link, never priced), official_url, required, max_age_days, scope (English, for Jev's act filter), keywords (optional, query-side: an English word also searches these words).",
+ "instruments": [
+  {
+   "native_id": "32016R0679",
+   "short_name": "GDPR",
+   "aliases": [
+    "gdpr"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0679",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "GDPR, EU General Data Protection Regulation: personal data, data subject rights, controllers, transfers abroad"
+  },
+  {
+   "native_id": "32023R1114",
+   "short_name": "MiCA",
+   "aliases": [
+    "mica"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R1114",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "MiCA, EU Markets in Crypto-Assets Regulation: crypto-asset offers, asset-referenced and e-money tokens (stablecoins), crypto-asset service providers"
+  },
+  {
+   "native_id": "32022R2554",
+   "short_name": "DORA",
+   "aliases": [
+    "dora"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02022R2554",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "DORA, EU Digital Operational Resilience Act: ICT risk, incidents and ICT third-party providers of financial entities"
+  },
+  {
+   "native_id": "32015L2366",
+   "short_name": "PSD2",
+   "aliases": [
+    "psd2"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02015L2366",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "PSD2, EU Payment Services Directive: payment institutions, payer and payee rights, authorisation and revocation of payments, strong customer authentication"
+  },
+  {
+   "native_id": "32009L0110",
+   "short_name": "EMD2",
+   "aliases": [
+    "emd2"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009L0110",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "EMD2, EU E-Money Directive: electronic money issuers"
+  },
+  {
+   "native_id": "32015L0849",
+   "short_name": "AMLD",
+   "aliases": [
+    "amld"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02015L0849",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "EU Anti-Money Laundering Directive 2015/849 (AMLD4): customer due diligence, reporting suspicions, record keeping"
+  },
+  {
+   "native_id": "32024L1640",
+   "short_name": "AMLD6",
+   "aliases": [
+    "amld6"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024L1640",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "AMLD6, EU Anti-Money Laundering Directive 2024/1640: national supervisors, financial intelligence units, beneficial ownership registers"
+  },
+  {
+   "native_id": "32024R1624",
+   "short_name": "AMLR",
+   "aliases": [
+    "amlr"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1624",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "AMLR, EU Anti-Money Laundering Regulation 2024/1624: obliged entities, customer due diligence, beneficial ownership, suspicious transaction reports"
+  },
+  {
+   "native_id": "32024R1620",
+   "short_name": "AMLA Regulation",
+   "aliases": [
+    "amla"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1620",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "EU Anti-Money Laundering Authority Regulation (AMLA): the EU AML supervisor"
+  },
+  {
+   "native_id": "32014L0065",
+   "short_name": "MiFID II",
+   "aliases": [
+    "mifid",
+    "mifid2"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02014L0065",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "MiFID II, EU Markets in Financial Instruments Directive: investment firms, investment advice, client categories, best execution, trading venues"
+  },
+  {
+   "native_id": "32009L0065",
+   "short_name": "UCITS",
+   "aliases": [
+    "ucits"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009L0065",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "UCITS Directive: EU retail investment funds and their management companies"
+  },
+  {
+   "native_id": "32011L0061",
+   "short_name": "AIFMD",
+   "aliases": [
+    "aifmd"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02011L0061",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "AIFMD, EU Alternative Investment Fund Managers Directive: licensing and duties of fund managers"
+  },
+  {
+   "native_id": "32023R1113",
+   "short_name": "TFR",
+   "aliases": [
+    "tfr"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R1113",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "EU Transfer of Funds Regulation: payer and payee information on fund and crypto-asset transfers (travel rule)"
+  },
+  {
+   "native_id": "32022R0858",
+   "short_name": "DLT Pilot",
+   "aliases": [
+    "dlt"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02022R0858",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "EU DLT Pilot Regime: DLT market infrastructures, DLT trading and settlement systems"
+  },
+  {
+   "native_id": "32014R1286",
+   "short_name": "PRIIPs",
+   "aliases": [
+    "priips"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02014R1286",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "PRIIPs Regulation: key information documents for retail investment products"
+  },
+  {
+   "native_id": "32017R1129",
+   "short_name": "Prospectus Regulation",
+   "aliases": [
+    "prospectus"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R1129",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "EU Prospectus Regulation: prospectus for securities offered to the public or admitted to trading"
+  },
+  {
+   "native_id": "32022L2555",
+   "short_name": "NIS2",
+   "aliases": [
+    "nis2"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02022L2555",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "NIS2, EU network and information security directive: cybersecurity duties of essential and important entities"
+  },
+  {
+   "native_id": "32024R2847",
+   "short_name": "CRA",
+   "aliases": [
+    "cra"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R2847",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "EU Cyber Resilience Act: cybersecurity requirements for products with digital elements"
+  },
+  {
+   "native_id": "32024R1689",
+   "short_name": "AI Act",
+   "aliases": [
+    "aiact",
+    "ai-act"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "EU AI Act: artificial intelligence systems, high-risk AI, providers and deployers"
+  }
+ ]
+}

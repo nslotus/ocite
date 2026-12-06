@@ -1,0 +1,119 @@
+{
+  "licences": [
+    {
+      "id": "eurlex-2011-833",
+      "name": "EUR-Lex reuse policy (Commission Decision 2011/833/EU; consolidated texts under CC BY 4.0)",
+      "url": "http://data.europa.eu/eli/dec/2011/833/oj",
+      "attribution": "© European Union, https://eur-lex.europa.eu/",
+      "commercial_ok": 1,
+      "raw_resale_ok": 1,
+      "notice": "Source: EUR-Lex, © European Union, CC BY 4.0. Layout adapted by Ocite.",
+      "terms_url": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html",
+      "terms_checked_on": "2026-11-24",
+      "test": false
+    },
+    {
+      "id": "eu-cellar",
+      "name": "Publications Office Cellar (the same EU documents as EUR-Lex); reuse under Commission Decision 2011/833/EU and the CC BY 4.0 EUR-Lex policy",
+      "url": "http://data.europa.eu/eli/dec/2011/833/oj",
+      "attribution": "© European Union, https://eur-lex.europa.eu/",
+      "commercial_ok": 1,
+      "raw_resale_ok": 1,
+      "notice": "Source: EUR-Lex, © European Union, CC BY 4.0. Layout adapted by Ocite.",
+      "terms_url": "https://op.europa.eu/en/web/about-us/legal-notices/publications-office-of-the-european-union-copyright",
+      "terms_checked_on": "2026-11-26",
+      "test": false,
+      "usage_note": "basis: same documents as EUR-Lex; confirmation requested from op-copyright@publications.europa.eu. Recorded 2026-11-26 on the owner's decision: Cellar serves the same EU documents as EUR-Lex, reused under Commission Decision 2011/833/EU and the CC BY 4.0 EUR-Lex policy, with the same attribution footer. Used by the eu-cellar converter for consolidated versions the local corpus does not hold."
+    },
+    {
+      "id": "fedlex-publv",
+      "name": "Fedlex: no copyright in enactments (Art. 5 URG); reuse under Art. 49 PublV",
+      "url": "https://www.fedlex.admin.ch/de/legal-information",
+      "attribution": "Fedlex, Swiss Federal Chancellery",
+      "commercial_ok": 1,
+      "raw_resale_ok": 0,
+      "notice": "Dies ist keine amtliche Veröffentlichung. Massgebend ist allein die Veröffentlichung durch die Bundeskanzlei. This is not an official publication. Only the publication by the Federal Chancellery is authoritative.",
+      "terms_url": "https://www.fedlex.admin.ch/de/broadcasters",
+      "terms_checked_on": "2026-11-24",
+      "test": false,
+      "usage_note": "We sell a value-added citation service (search, crosswalk, source link, header) under Art. 49 let. h PublV, with the Fedlex text shown unmodified; never bulk Swiss text or a raw dump."
+    },
+    {
+      "id": "ogl-v3",
+      "name": "Open Government Licence v3.0 (legislation.gov.uk, The National Archives)",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0",
+      "commercial_ok": 1,
+      "raw_resale_ok": 1,
+      "notice": "Source: legislation.gov.uk. Contains public sector information licensed under the Open Government Licence v3.0. This is not the official version of the legislation and may lack amendments not yet applied to it; layout adapted by Ocite.",
+      "terms_url": "https://www.legislation.gov.uk/developer/termsandconditions",
+      "terms_checked_on": "2026-12-06",
+      "test": false,
+      "usage_note": "Read 2026-12-06: legislation.gov.uk states on every page that all content is available under the Open Government Licence v3.0 except where otherwise stated; OGL v3.0 permits commercial reuse with attribution. Held: the revised (in force today) text of selected acts, fetched as Akoma Ntoso XML at two-second intervals, repealed words and not-yet-in-force provisions left out. The revised text is not the official copy and the notice says so. Third-party rights and crown logos are not covered by the OGL; none are held. Recorded 2026-12-06 on the owner's decision: UK text is sold under the OGL v3.0 with this notice. UK GDPR (EU-derived text) also carries the EUR-Lex attribution, added 2026-12-06 on the owner's decision (registry notice_extra)."
+    },
+    {
+      "id": "sso-agc",
+      "name": "Singapore Statutes Online (sso.agc.gov.sg), Legislation Division, Attorney-General's Chambers. Reuse by the Terms of Use, clause 13; NOT approved for sale yet.",
+      "url": "https://sso.agc.gov.sg/Terms-of-Use",
+      "attribution": "Source: Singapore Statutes Online (sso.agc.gov.sg), Attorney-General's Chambers of Singapore",
+      "commercial_ok": 1,
+      "raw_resale_ok": 0,
+      "notice": "Source: Singapore Statutes Online (sso.agc.gov.sg), Attorney-General's Chambers of Singapore. This is not the official version of the legislation; check Singapore Statutes Online for the current text. Layout adapted by Ocite",
+      "terms_url": "https://sso.agc.gov.sg/Terms-of-Use",
+      "terms_checked_on": "",
+      "test": false,
+      "usage_note": "Read 2026-12-06 (clause 13). Automated extraction only between 03:00 and 07:00 Singapore time (19:00-23:00 UTC); SSO is behind a WAF that blocks quick or repeated requests (65 s apart, stop at the first refusal). Text must stay as SSO prints it, amendment notes included. The permission is revocable: if the AGC withdraws it, the text must be removed. Ocite answers for accuracy. terms_checked_on stays EMPTY until the owner says Ocite may sell Singapore text on these terms; while empty, update never fetches or builds it."
+    },
+    {
+      "id": "tr-mevzuat",
+      "name": "Mevzuat Bilgi Sistemi (mevzuat.gov.tr), Presidency of the Republic of Türkiye. Reuse terms not published; not sold.",
+      "url": "https://www.mevzuat.gov.tr/",
+      "attribution": "Mevzuat Bilgi Sistemi, T.C. Cumhurbaşkanlığı Genel Sekreterliği Hukuk ve Mevzuat Genel Müdürlüğü",
+      "commercial_ok": 0,
+      "raw_resale_ok": 0,
+      "notice": "Source: Mevzuat Bilgi Sistemi (mevzuat.gov.tr), T.C. Cumhurbaşkanlığı. Not an official publication; the text published in the Resmî Gazete is authoritative.",
+      "terms_url": "https://mevzuat.gov.tr/hakkimizda",
+      "terms_checked_on": "",
+      "test": false,
+      "usage_note": "Reviewed 2026-11-25: the site publishes no reuse terms. /hakkimizda says the service is offered 'ücretsiz ve koşulsuz olarak herkesin kullanımına' (access, not reuse); /privacy is a generic privacy notice with nothing on copying, commercial use or the database. FSEK Art. 31 frees the statutes themselves, but the consolidated texts are the Directorate's database (FSEK Ek 8 may apply). So terms_checked_on stays empty and commercial_ok stays 0 until the owner confirms the terms: ingest refuses, a pack built with --allow-unchecked-licence is unpublishable, and Turkish articles are not sold. Never sell the whole database or bulk Turkish text (raw_resale_ok 0). Owner's research (recorded 2026-11-26): showing one article at a time is well covered, since FSEK Art. 31 lets anyone reproduce officially published legislation, commercially or not. The open risk is copying whole consolidated laws from mevzuat.gov.tr into the pack: FSEK Ek 8 gives a database maker a 15-year right over substantial parts of a database, and no court has ruled whether that covers a government's own legislation database. The site has no reuse licence; its footer links to a terms notice that does not exist. Decision: ask the Directorate for permission before selling; Turkish stays unsold until then."
+    },
+    {
+      "id": "sample-test",
+      "name": "Test fixture licence for the sample converter. Not law, not for sale.",
+      "url": "https://example.invalid/onfile/sample-licence",
+      "attribution": "On File test fixture",
+      "commercial_ok": 0,
+      "raw_resale_ok": 0,
+      "notice": "Sample fixture text. Not law.",
+      "terms_url": "https://example.invalid/onfile/sample-terms",
+      "terms_checked_on": "2026-11-24",
+      "test": true
+    },
+    {
+      "id": "us-usc",
+      "name": "United States Code (Office of the Law Revision Counsel). US Government work, public domain (17 U.S.C. 105).",
+      "attribution": "Source: United States Code, Office of the Law Revision Counsel, U.S. House of Representatives (uscode.house.gov)",
+      "notice": "Source: United States Code, Office of the Law Revision Counsel, U.S. House of Representatives (uscode.house.gov). A title not enacted into positive law (such as Title 26) is prima facie evidence of the law, not the law itself (1 U.S.C. 204); notes are left out; layout adapted by Ocite",
+      "usage_note": "Read 2026-12-06: GovInfo's Public Domain & Copyright Notice (17 U.S.C. 105: no copyright in works of the US Government; may contain third-party copyright material). Held: the sections listed in the registry, USLM XML from the OLRC download page at the current release point. Recorded 2026-12-06 on the owner's decision: US Code text is sold on this public-domain basis, with the prima facie notice.",
+      "url": "https://www.govinfo.gov/about/policies#copyright",
+      "commercial_ok": 1,
+      "raw_resale_ok": 1,
+      "terms_url": "https://www.govinfo.gov/about/policies#copyright",
+      "terms_checked_on": "2026-12-06",
+      "test": false
+    },
+    {
+      "id": "us-ecfr",
+      "name": "Electronic Code of Federal Regulations (eCFR, ecfr.gov). US Government work, public domain (17 U.S.C. 105).",
+      "attribution": "Source: Electronic Code of Federal Regulations (ecfr.gov)",
+      "notice": "Source: Electronic Code of Federal Regulations (ecfr.gov). The eCFR is an editorial compilation, not the official CFR; check the official CFR and Federal Register. Authority and source notes are left out; layout adapted by Ocite",
+      "usage_note": "Read 2026-12-06: GovInfo's Public Domain & Copyright Notice (17 U.S.C. 105). Held: whole parts listed in the registry, from the eCFR versioner API as of the date eCFR gives. Recorded 2026-12-06 on the owner's decision: eCFR text is sold on this public-domain basis, with the not-official notice.",
+      "url": "https://www.govinfo.gov/about/policies#copyright",
+      "commercial_ok": 1,
+      "raw_resale_ok": 1,
+      "terms_url": "https://www.govinfo.gov/about/policies#copyright",
+      "terms_checked_on": "2026-12-06",
+      "test": false
+    }
+  ]
+}

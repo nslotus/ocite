@@ -1,0 +1,19 @@
+{
+  "note": "Jurisdictions a question may name that have no registry file yet. A search filtered to one of them answers 'not held yet', free. Codes and regulators match only in capitals (US, MAS), names in any case. When a registry/<code>.json is added, that file wins.",
+  "countries": [
+    {"code": "GB", "name": "United Kingdom", "names": ["united kingdom", "britain", "great britain", "england"], "codes": ["UK", "GB"], "regulators": ["FCA", "PRA", "ICO"]},
+    {"code": "US", "name": "United States", "names": ["united states"], "codes": ["US", "USA"], "regulators": ["SEC", "CFTC", "FINRA", "FINCEN", "OCC"]},
+    {"code": "SG", "name": "Singapore", "names": ["singapore"], "codes": ["SG"], "regulators": ["MAS"]},
+    {"code": "HK", "name": "Hong Kong", "names": ["hong kong"], "codes": ["HK"], "regulators": ["SFC", "HKMA"]},
+    {"code": "AE", "name": "United Arab Emirates", "names": ["united arab emirates", "dubai", "abu dhabi"], "codes": ["UAE", "AE"], "regulators": ["VARA", "DFSA", "FSRA"]},
+    {"code": "JP", "name": "Japan", "names": ["japan"], "codes": ["JP"], "regulators": ["JFSA"]},
+    {"code": "CA", "name": "Canada", "names": ["canada"], "codes": ["CA"], "regulators": ["FINTRAC", "OSFI"]},
+    {"code": "AU", "name": "Australia", "names": ["australia"], "codes": ["AU"], "regulators": ["ASIC", "AUSTRAC", "APRA"]},
+    {"code": "LI", "name": "Liechtenstein", "names": ["liechtenstein"], "codes": ["LI"], "regulators": []},
+    {"code": "DE", "name": "Germany", "names": ["germany"], "codes": ["DE"], "regulators": ["BAFIN"]},
+    {"code": "FR", "name": "France", "names": ["france"], "codes": ["FR"], "regulators": ["AMF", "ACPR"]},
+    {"code": "LU", "name": "Luxembourg", "names": ["luxembourg"], "codes": ["LU"], "regulators": ["CSSF"]},
+    {"code": "IE", "name": "Ireland", "names": ["ireland"], "codes": ["IE"], "regulators": []},
+    {"code": "MT", "name": "Malta", "names": ["malta"], "codes": ["MT"], "regulators": ["MFSA"]}
+  ]
+}

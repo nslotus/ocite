@@ -1,0 +1,370 @@
+{
+ "jurisdiction": "ch",
+ "code": "CH",
+ "name": "Switzerland",
+ "adjective": "Swiss",
+ "law_noun": "Swiss law",
+ "source_name": "Fedlex",
+ "licence": "fedlex-publv",
+ "languages": {
+  "bg": "Bulgarian",
+  "cs": "Czech",
+  "da": "Danish",
+  "de": "German",
+  "el": "Greek",
+  "en": "English",
+  "es": "Spanish",
+  "et": "Estonian",
+  "fi": "Finnish",
+  "fr": "French",
+  "ga": "Irish",
+  "hr": "Croatian",
+  "hu": "Hungarian",
+  "it": "Italian",
+  "lt": "Lithuanian",
+  "lv": "Latvian",
+  "mt": "Maltese",
+  "nl": "Dutch",
+  "pl": "Polish",
+  "pt": "Portuguese",
+  "ro": "Romanian",
+  "sk": "Slovak",
+  "sl": "Slovenian",
+  "sv": "Swedish",
+  "tr": "Turkish"
+ },
+ "official_languages": [
+  "de",
+  "fr",
+  "it"
+ ],
+ "language_note": "",
+ "article_label": "Art. {n}",
+ "id_label": "SR {id}",
+ "official_title": {
+  "template": "{title}, SR {id}"
+ },
+ "lead": "This is Swiss law: {label} of the {act}.",
+ "lead_fallback": "This is Swiss law: {label} of the {act}.",
+ "body_style": "fedlex",
+ "heading_style": "as_printed",
+ "anchor_urls": true,
+ "equivalent_with": "eu",
+ "translations": {
+  "en": "Fedlex"
+ },
+ "explain": true,
+ "id_style": "sr",
+ "cite_priority": 2,
+ "empty_text_is_repealed": true,
+ "search_stem": false,
+ "detect": {
+  "names": [
+   "switzerland",
+   "swiss"
+  ],
+  "codes": [
+   "CH"
+  ],
+  "regulators": [
+   "FINMA",
+   "MROS",
+   "FDPIC",
+   "EDÖB"
+  ]
+ },
+ "note": "Instruments: native_id, short_name, aliases (lower-case names a person can type; an unknown name is a miss), articles_kept (optional: hold only these), mode ('full' holds the text; 'link_only' shows a free card with the official link, never priced), official_url, required, max_age_days, scope (English, for Jev's act filter), keywords (optional, query-side: an English word also searches these words).",
+ "instruments": [
+  {
+   "native_id": "235.1",
+   "short_name": "FADP/DSG",
+   "aliases": [
+    "fadp",
+    "dsg"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Federal Act on Data Protection (FADP, DSG): personal data, information duties, access and deletion rights",
+   "keywords": {
+    "abroad": [
+     "ausland",
+     "bekanntgabe"
+    ],
+    "transfer": [
+     "bekanntgabe",
+     "ausland"
+    ],
+    "sent": [
+     "bekanntgabe"
+    ]
+   }
+  },
+  {
+   "native_id": "235.11",
+   "short_name": "DPO/DSV",
+   "aliases": [
+    "dsgv",
+    "fadpo"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Data Protection Ordinance (DSV): details of the FADP"
+  },
+  {
+   "native_id": "955.0",
+   "short_name": "AMLA/GwG",
+   "aliases": [
+    "amla",
+    "gwg"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/1998/892_892_892/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Anti-Money Laundering Act (AMLA, GwG): who is a financial intermediary, due diligence, reporting to MROS, supervision",
+   "keywords": {
+    "records": [
+     "dokumentationspflicht",
+     "aufbewahrung",
+     "belege"
+    ],
+    "kept": [
+     "aufbewahren",
+     "aufbewahrung",
+     "dokumentationspflicht"
+    ],
+    "keep": [
+     "aufbewahren",
+     "aufbewahrung"
+    ],
+    "documents": [
+     "belege",
+     "dokumentationspflicht"
+    ]
+   }
+  },
+  {
+   "native_id": "955.01",
+   "short_name": "AMLO/GwV",
+   "aliases": [
+    "gwv"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2015/791/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Anti-Money Laundering Ordinance (GwV): financial intermediation, dealers, advisers"
+  },
+  {
+   "native_id": "955.033.0",
+   "short_name": "AMLO-FINMA",
+   "aliases": [
+    "gwvfinma"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2015/390/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "FINMA Anti-Money Laundering Ordinance (AMLO-FINMA): due diligence details, payment order information"
+  },
+  {
+   "native_id": "950.1",
+   "short_name": "FinSA/FIDLEG",
+   "aliases": [
+    "finsa",
+    "fidleg"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2019/758/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Financial Services Act (FinSA, FIDLEG): client segmentation (retail, professional), conduct rules, prospectus"
+  },
+  {
+   "native_id": "950.11",
+   "short_name": "FinSO/FIDLEV",
+   "aliases": [
+    "finso",
+    "fidlev"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2019/759/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Financial Services Ordinance (FinSO, FIDLEV): details of FinSA"
+  },
+  {
+   "native_id": "951.31",
+   "short_name": "CISA/KAG",
+   "aliases": [
+    "cisa",
+    "kag"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2006/822/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Collective Investment Schemes Act (CISA, KAG): investment funds"
+  },
+  {
+   "native_id": "951.311",
+   "short_name": "CISO/KKV",
+   "aliases": [
+    "ciso",
+    "kkv"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2006/859/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Collective Investment Schemes Ordinance (CISO, KKV): details of CISA"
+  },
+  {
+   "native_id": "952.0",
+   "short_name": "BankA/BankG",
+   "aliases": [
+    "bankg",
+    "banka"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/51/117_121_129/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Banking Act (BankA, BankG): banking licence, fintech licence, deposits, crypto-based assets",
+   "keywords": {
+    "licence": [
+     "bewilligung",
+     "bewilligungspflicht"
+    ],
+    "license": [
+     "bewilligung",
+     "bewilligungspflicht"
+    ],
+    "bank": [
+     "bank",
+     "banken"
+    ],
+    "banking": [
+     "bank",
+     "banken",
+     "bankgeschäft"
+    ]
+   }
+  },
+  {
+   "native_id": "952.02",
+   "short_name": "BankO/BankV",
+   "aliases": [
+    "bankv"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2014/273/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Banking Ordinance (BankV): details of the Banking Act"
+  },
+  {
+   "native_id": "956.1",
+   "short_name": "FINMASA/FINMAG",
+   "aliases": [
+    "finmag",
+    "finmasa"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2008/736/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Financial Market Supervision Act (FINMASA, FINMAG): FINMA, the Swiss financial supervisor, and its powers"
+  },
+  {
+   "native_id": "958.1",
+   "short_name": "FMIA/FinfraG",
+   "aliases": [
+    "fmia",
+    "finfrag"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2015/853/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Financial Market Infrastructure Act (FMIA, FinfraG): trading venues, DLT trading facilities, derivatives, market conduct"
+  },
+  {
+   "native_id": "958.11",
+   "short_name": "FMIO/FinfraV",
+   "aliases": [
+    "fmio",
+    "finfrav"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2015/854/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Financial Market Infrastructure Ordinance (FMIO, FinfraV): details of FMIA"
+  },
+  {
+   "native_id": "954.1",
+   "short_name": "FinIA/FINIG",
+   "aliases": [
+    "finia",
+    "finig"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2018/801/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Financial Institutions Act (FinIA, FINIG): licences for portfolio managers, trustees, fund managers, securities firms"
+  },
+  {
+   "native_id": "954.11",
+   "short_name": "FinIO/FINIV",
+   "aliases": [
+    "finio",
+    "finiv"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2019/763/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Financial Institutions Ordinance (FinIO, FINIV): details of FinIA"
+  },
+  {
+   "native_id": "955.3",
+   "short_name": "TLPA/TJPG",
+   "aliases": [
+    "tlpa",
+    "tjpg"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/2026/323/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Transparency of Legal Persons Act (TLPA, TJPG): beneficial owner register for companies"
+  },
+  {
+   "native_id": "220",
+   "short_name": "CO/OR",
+   "aliases": [
+    "or",
+    "co"
+   ],
+   "mode": "full",
+   "official_url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "Swiss Code of Obligations, Art. 973d-973i: ledger-based securities (tokenised rights)",
+   "articles_kept": [
+    "973d",
+    "973e",
+    "973f",
+    "973g",
+    "973h",
+    "973i"
+   ]
+  }
+ ]
+}

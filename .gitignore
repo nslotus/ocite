@@ -1,0 +1,12 @@
+# Raw downloads and generated AKN files are rebuilt by `python -m citebot ingest`.
+# The manifest is tracked: it records what was ingested, from which licence, with which hash.
+data/raw/
+data/akn/**/*.xml
+!data/akn/manifest.jsonl
+# Ingests run with --allow-unchecked-licence (local testing only) are never tracked.
+data/akn-unchecked/
+
+# Package build output
+dist/
+build/
+*.egg-info/

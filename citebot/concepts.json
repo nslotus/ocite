@@ -1,0 +1,355 @@
+{
+  "note": "Topics that articles of any jurisdiction can join. A concept says what an article is about; it never says that two laws are equivalent, that one is stricter, or that one satisfies another. Members live in concept_members.json.",
+  "concepts": [
+    {
+      "id": "data-protection",
+      "label": "Data protection",
+      "parent": "",
+      "definition": "Rules on the processing of personal data and the rights of the people it concerns.",
+      "example_questions": [
+        "What rules apply when a company processes personal data?",
+        "Which act governs data protection here?"
+      ]
+    },
+    {
+      "id": "aml-cft",
+      "label": "Anti-money laundering and counter-terrorist financing",
+      "parent": "",
+      "definition": "Duties that aim to prevent the financial system being used for money laundering or terrorist financing.",
+      "example_questions": [
+        "Which act sets anti-money-laundering duties?",
+        "Who is an obliged entity for AML purposes?"
+      ]
+    },
+    {
+      "id": "crypto-assets",
+      "label": "Crypto-assets",
+      "parent": "",
+      "definition": "Rules on crypto-assets, the people who issue them and the services provided in relation to them.",
+      "example_questions": [
+        "Which rules apply to crypto-asset businesses?",
+        "How are tokens regulated?"
+      ]
+    },
+    {
+      "id": "dlt-market-infrastructure",
+      "label": "DLT market infrastructure",
+      "parent": "crypto-assets",
+      "definition": "Rules on trading and settlement facilities that run on distributed ledger technology.",
+      "example_questions": [
+        "Can a trading venue for tokenised securities run on a blockchain?",
+        "What is a DLT trading facility?"
+      ]
+    },
+    {
+      "id": "payments",
+      "label": "Payments and electronic money",
+      "parent": "",
+      "definition": "Rules on payment services, payment service providers and electronic money.",
+      "example_questions": [
+        "Which rules apply to payment services?",
+        "Who may offer payment accounts?"
+      ]
+    },
+    {
+      "id": "investment-services",
+      "label": "Investment services",
+      "parent": "",
+      "definition": "Rules on investment services, the firms that provide them and the trading venues they use.",
+      "example_questions": [
+        "Which rules apply to an investment firm?",
+        "Who may give investment advice?"
+      ]
+    },
+    {
+      "id": "ict-resilience",
+      "label": "ICT and operational resilience",
+      "parent": "",
+      "definition": "Rules on the security and resilience of the information and communication technology firms rely on.",
+      "example_questions": [
+        "What ICT risk rules apply to a financial firm?",
+        "Which act covers operational resilience?"
+      ]
+    },
+    {
+      "id": "ai-governance",
+      "label": "Artificial intelligence",
+      "parent": "",
+      "definition": "Rules on the development, placing on the market and use of artificial intelligence systems.",
+      "example_questions": [
+        "Which rules apply to an AI system?",
+        "Who is a provider of an AI system?"
+      ]
+    },
+    {
+      "id": "vasp-licensing",
+      "label": "Licensing of crypto-asset service providers",
+      "parent": "crypto-assets",
+      "definition": "Whether and how a provider of services in crypto-assets must be authorised or registered.",
+      "example_questions": [
+        "Does a crypto exchange need a licence?",
+        "How does a crypto-asset service provider get authorised?"
+      ]
+    },
+    {
+      "id": "crypto-asset-definition",
+      "label": "Definition of a crypto-asset",
+      "parent": "crypto-assets",
+      "definition": "How the law defines a crypto-asset, token or ledger-based right.",
+      "example_questions": [
+        "What counts as a crypto-asset?",
+        "Is a token a security?"
+      ]
+    },
+    {
+      "id": "stablecoin-issuance",
+      "label": "Issuing stablecoins",
+      "parent": "crypto-assets",
+      "definition": "Conditions for offering to the public or issuing tokens that refer to a currency or other value.",
+      "example_questions": [
+        "Who may issue a stablecoin?",
+        "What does an e-money token issuer need?"
+      ]
+    },
+    {
+      "id": "stablecoin-reserves",
+      "label": "Stablecoin reserves",
+      "parent": "crypto-assets",
+      "definition": "Requirements on the assets that back a stablecoin and how they are held and redeemed.",
+      "example_questions": [
+        "What must back a stablecoin?",
+        "How must reserve assets be held?"
+      ]
+    },
+    {
+      "id": "travel-rule",
+      "label": "Information accompanying transfers",
+      "parent": "aml-cft",
+      "definition": "The duty to send and check payer and payee information with a transfer of funds or crypto-assets.",
+      "example_questions": [
+        "What information must travel with a crypto transfer?",
+        "What payer details go with a wire transfer?"
+      ]
+    },
+    {
+      "id": "cdd-kyc",
+      "label": "Customer due diligence",
+      "parent": "aml-cft",
+      "definition": "Duties to identify and verify customers and to understand the business relationship.",
+      "example_questions": [
+        "When must a customer be identified?",
+        "What checks are needed before opening an account?"
+      ]
+    },
+    {
+      "id": "enhanced-due-diligence",
+      "label": "Enhanced due diligence",
+      "parent": "aml-cft",
+      "definition": "Additional checks required for relationships or transactions treated as higher risk.",
+      "example_questions": [
+        "When are enhanced checks required?",
+        "What applies to politically exposed persons?"
+      ]
+    },
+    {
+      "id": "beneficial-ownership",
+      "label": "Beneficial ownership",
+      "parent": "aml-cft",
+      "definition": "Identifying the natural persons who own or control a customer and recording that information.",
+      "example_questions": [
+        "Who is a beneficial owner?",
+        "Must a company report its beneficial owners?"
+      ]
+    },
+    {
+      "id": "suspicious-activity-reporting",
+      "label": "Reporting suspicious activity",
+      "parent": "aml-cft",
+      "definition": "The duty to report suspected money laundering or terrorist financing to the authorities.",
+      "example_questions": [
+        "When must a suspicious transaction be reported?",
+        "Who receives a money laundering report?"
+      ]
+    },
+    {
+      "id": "aml-record-keeping",
+      "label": "AML record keeping",
+      "parent": "aml-cft",
+      "definition": "Duties to keep records of customer checks and transactions and for how long.",
+      "example_questions": [
+        "How long must AML records be kept?",
+        "Which documents must be retained?"
+      ]
+    },
+    {
+      "id": "sanctions-screening",
+      "label": "Sanctions screening",
+      "parent": "aml-cft",
+      "definition": "Checking customers and transactions against sanctions and asset-freezing lists.",
+      "example_questions": [
+        "Must customers be screened against sanctions lists?",
+        "What happens when a sanctioned person is found?"
+      ]
+    },
+    {
+      "id": "payment-institution-licensing",
+      "label": "Licensing of payment service providers",
+      "parent": "payments",
+      "definition": "Whether and how a provider of payment services must be authorised.",
+      "example_questions": [
+        "Does a payment app need a licence?",
+        "How does a payment institution get authorised?"
+      ]
+    },
+    {
+      "id": "e-money-issuance",
+      "label": "Issuing electronic money",
+      "parent": "payments",
+      "definition": "Conditions for issuing electronic money and redeeming it.",
+      "example_questions": [
+        "Who may issue e-money?",
+        "Can e-money holders get their money back?"
+      ]
+    },
+    {
+      "id": "strong-customer-authentication",
+      "label": "Strong customer authentication",
+      "parent": "payments",
+      "definition": "Requirements to authenticate a payer with more than one independent factor.",
+      "example_questions": [
+        "When is two-factor authentication required for payments?",
+        "What is strong customer authentication?"
+      ]
+    },
+    {
+      "id": "safeguarding-client-funds",
+      "label": "Safeguarding client funds",
+      "parent": "payments",
+      "definition": "Requirements to keep customers' money or assets separate and protected.",
+      "example_questions": [
+        "How must client money be safeguarded?",
+        "Must customer crypto-assets be segregated?"
+      ]
+    },
+    {
+      "id": "market-abuse-insider-dealing",
+      "label": "Market abuse and insider dealing",
+      "parent": "investment-services",
+      "definition": "Prohibitions and duties concerning inside information, insider dealing and market manipulation.",
+      "example_questions": [
+        "Is trading on inside information prohibited?",
+        "What counts as market manipulation?"
+      ]
+    },
+    {
+      "id": "prospectus-whitepaper",
+      "label": "Prospectus and white paper",
+      "parent": "investment-services",
+      "definition": "Duties to publish a disclosure document before an offer to the public or admission to trading.",
+      "example_questions": [
+        "When is a prospectus required?",
+        "What must a crypto-asset white paper contain?"
+      ]
+    },
+    {
+      "id": "investor-classification",
+      "label": "Client and investor classification",
+      "parent": "investment-services",
+      "definition": "How clients or investors are classified, for example as retail or professional.",
+      "example_questions": [
+        "Who counts as a professional client?",
+        "Can a retail client opt up?"
+      ]
+    },
+    {
+      "id": "ict-third-party-outsourcing",
+      "label": "ICT third-party and outsourcing",
+      "parent": "ict-resilience",
+      "definition": "Rules on relying on outside providers for ICT services or outsourced functions.",
+      "example_questions": [
+        "What must an outsourcing contract with a cloud provider contain?",
+        "Can critical functions be outsourced?"
+      ]
+    },
+    {
+      "id": "ict-incident-reporting",
+      "label": "ICT incident reporting",
+      "parent": "ict-resilience",
+      "definition": "Duties to classify and report major ICT or cyber incidents to an authority.",
+      "example_questions": [
+        "When must a cyber incident be reported?",
+        "Who receives an ICT incident report?"
+      ]
+    },
+    {
+      "id": "data-subject-access",
+      "label": "Right of access",
+      "parent": "data-protection",
+      "definition": "The right of a person to learn whether and which personal data about them are processed.",
+      "example_questions": [
+        "Can a customer ask what data we hold about them?",
+        "How quickly must an access request be answered?"
+      ]
+    },
+    {
+      "id": "right-to-erasure",
+      "label": "Erasure of personal data",
+      "parent": "data-protection",
+      "definition": "When personal data must or may be deleted, destroyed or anonymised, including on request.",
+      "example_questions": [
+        "A customer wants their data deleted. What applies?",
+        "When must personal data be erased?"
+      ]
+    },
+    {
+      "id": "data-breach-notification",
+      "label": "Personal data breach notification",
+      "parent": "data-protection",
+      "definition": "Duties to report a breach of personal data security to an authority or to the people affected.",
+      "example_questions": [
+        "Must a data breach be reported?",
+        "When must affected people be told about a breach?"
+      ]
+    },
+    {
+      "id": "cross-border-data-transfer",
+      "label": "Cross-border transfer of personal data",
+      "parent": "data-protection",
+      "definition": "Conditions for sending personal data to another country.",
+      "example_questions": [
+        "Can personal data be transferred abroad?",
+        "What safeguards apply to a transfer to a third country?"
+      ]
+    },
+    {
+      "id": "dpo-requirement",
+      "label": "Data protection officer",
+      "parent": "data-protection",
+      "definition": "Whether an organisation must appoint a data protection officer or advisor and what that person does.",
+      "example_questions": [
+        "Do we need a data protection officer?",
+        "What are a DPO's tasks?"
+      ]
+    },
+    {
+      "id": "ai-risk-classification",
+      "label": "AI risk classification",
+      "parent": "ai-governance",
+      "definition": "How AI systems or practices are classified by risk, including prohibited and high-risk uses.",
+      "example_questions": [
+        "Is this AI system high-risk?",
+        "Which AI practices are prohibited?"
+      ]
+    },
+    {
+      "id": "ai-transparency",
+      "label": "AI transparency",
+      "parent": "ai-governance",
+      "definition": "Duties to tell people they are dealing with an AI system or with AI-generated content.",
+      "example_questions": [
+        "Must users be told they are talking to a chatbot?",
+        "Must AI-generated content be labelled?"
+      ]
+    }
+  ]
+}

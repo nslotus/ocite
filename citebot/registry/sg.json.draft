@@ -1,0 +1,121 @@
+{
+ "jurisdiction": "sg",
+ "code": "SG",
+ "name": "Singapore",
+ "adjective": "Singapore",
+ "law_noun": "Singapore law",
+ "source_name": "Singapore Statutes Online",
+ "licence": "sso-agc",
+ "languages": {
+  "en": "English"
+ },
+ "official_languages": [
+  "en"
+ ],
+ "language_note": "",
+ "article_label": "Section {n}",
+ "id_label": "{id}",
+ "official_title": {
+  "template": "{title}"
+ },
+ "lead": "This is Singapore law: {label} of the {act}.",
+ "lead_fallback": "This is Singapore law: {label} of the {act}.",
+ "body_style": "lines",
+ "heading_style": "as_printed",
+ "anchor_urls": false,
+ "equivalent_with": "",
+ "translations": {},
+ "explain": true,
+ "id_style": "alias",
+ "cite_priority": 4,
+ "empty_text_is_repealed": false,
+ "search_stem": false,
+ "detect": {
+  "names": [
+   "singapore"
+  ],
+  "codes": [
+   "SG",
+   "SGP"
+  ],
+  "regulators": [
+   "MAS",
+   "PDPC"
+  ]
+ },
+ "note": "DRAFT, not loaded (the .draft suffix is ignored by the registry). Rename to sg.json only after a successful in-window fetch has confirmed these Act codes and the whole-Act URL, and the owner has approved selling under the SSO Terms (set terms_checked_on on licence sso-agc). native_id is the SSO Act code (Act/<code>); cited by name: SFA 2001 s 287, PSA 2019 s 5. Codes are unverified.",
+ "instruments": [
+  {
+   "native_id": "SFA2001",
+   "short_name": "SFA",
+   "aliases": [
+    "sfa",
+    "sfa 2001",
+    "securities and futures act",
+    "securities and futures act 2001"
+   ],
+   "mode": "full",
+   "official_url": "https://sso.agc.gov.sg/Act/SFA2001",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Securities and Futures Act 2001",
+   "scope": "Singapore Securities and Futures Act 2001: capital markets, collective investment schemes, licensing, offers of investments",
+   "unit": "Section",
+   "cite_id": "Act SFA2001"
+  },
+  {
+   "native_id": "PSA2019",
+   "short_name": "PSA",
+   "aliases": [
+    "psa",
+    "psa 2019",
+    "payment services act",
+    "payment services act 2019"
+   ],
+   "mode": "full",
+   "official_url": "https://sso.agc.gov.sg/Act/PSA2019",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Payment Services Act 2019",
+   "scope": "Singapore Payment Services Act 2019: payment service licensing, digital payment tokens",
+   "unit": "Section",
+   "cite_id": "Act PSA2019"
+  },
+  {
+   "native_id": "FSMA2022",
+   "short_name": "FSMA 2022",
+   "aliases": [
+    "fsma 2022",
+    "fsma2022",
+    "financial services and markets act",
+    "financial services and markets act 2022"
+   ],
+   "mode": "full",
+   "official_url": "https://sso.agc.gov.sg/Act/FSMA2022",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Financial Services and Markets Act 2022",
+   "scope": "Singapore Financial Services and Markets Act 2022: digital token service providers, regulation of financial institutions",
+   "unit": "Section",
+   "cite_id": "Act FSMA2022"
+  },
+  {
+   "native_id": "PDPA2012",
+   "short_name": "PDPA",
+   "aliases": [
+    "pdpa",
+    "pdpa 2012",
+    "personal data protection act",
+    "personal data protection act 2012"
+   ],
+   "mode": "full",
+   "official_url": "https://sso.agc.gov.sg/Act/PDPA2012",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Personal Data Protection Act 2012",
+   "scope": "Singapore Personal Data Protection Act 2012: personal data, consent, protection, transfers",
+   "unit": "Section",
+   "cite_id": "Act PDPA2012"
+  }
+ ]
+}
