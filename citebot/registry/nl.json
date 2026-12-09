@@ -1,0 +1,162 @@
+{
+ "jurisdiction": "nl",
+ "code": "NL",
+ "suffix_upper": false,
+ "name": "Netherlands",
+ "adjective": "Dutch",
+ "law_noun": "Dutch law",
+ "source_name": "wetten.overheid.nl",
+ "licence": "nl-bwb-cc0",
+ "languages": {
+  "nl": "Dutch"
+ },
+ "official_languages": [
+  "nl"
+ ],
+ "language_note": "",
+ "article_label": "Art. {n}",
+ "id_label": "{id}",
+ "official_title": {
+  "template": "{title}"
+ },
+ "lead": "This is Dutch law: {label} of the {act}.",
+ "lead_fallback": "This is Dutch law: {label} of the {act}.",
+ "body_style": "lines",
+ "heading_style": "as_printed",
+ "anchor_urls": false,
+ "equivalent_with": "",
+ "translations": {},
+ "explain": true,
+ "id_style": "alias",
+ "cite_priority": 11,
+ "eu_member": true,
+ "empty_text_is_repealed": true,
+ "search_stem": false,
+ "detect": {
+  "names": [
+   "netherlands",
+   "dutch",
+   "nederland"
+  ],
+  "codes": [
+   "NL"
+  ],
+  "regulators": [
+   "DNB",
+   "AFM"
+  ]
+ },
+ "note": "native_id is the BWB identifier. Dutch text only. XML is saved by hand; see ingest/nl_bwb.py.",
+ "instruments": [
+  {
+   "native_id": "BWBR0024282",
+   "short_name": "Wwft",
+   "aliases": [
+    "wwft",
+    "dutch aml act"
+   ],
+   "mode": "full",
+   "official_url": "https://wetten.overheid.nl/BWBR0024282",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Wet ter voorkoming van witwassen en financieren van terrorisme (Wwft)",
+   "scope": "Dutch Money Laundering and Terrorist Financing Prevention Act: customer due diligence, unusual transaction reports, record keeping, supervision, crypto-asset service providers",
+   "cite_id": "Stb. 2008, 303",
+   "keywords": {
+    "due diligence": [
+     "cliëntenonderzoek"
+    ],
+    "customer": [
+     "cliënt"
+    ],
+    "report": [
+     "melding"
+    ],
+    "unusual": [
+     "ongebruikelijke"
+    ],
+    "records": [
+     "bewaren"
+    ],
+    "beneficial": [
+     "belanghebbende"
+    ],
+    "politically": [
+     "prominente"
+    ],
+    "crypto": [
+     "cryptoactiva"
+    ]
+   }
+  },
+  {
+   "native_id": "BWBR0040940",
+   "short_name": "UAVG",
+   "aliases": [
+    "uavg",
+    "dutch gdpr act",
+    "uitvoeringswet avg"
+   ],
+   "mode": "full",
+   "official_url": "https://wetten.overheid.nl/BWBR0040940",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Uitvoeringswet Algemene verordening gegevensbescherming (UAVG)",
+   "scope": "Dutch GDPR Implementation Act: the data protection authority, special categories of data, criminal data, exceptions to data subject rights",
+   "cite_id": "Stb. 2018, 144",
+   "keywords": {
+    "data protection": [
+     "gegevensbescherming"
+    ],
+    "personal data": [
+     "persoonsgegevens"
+    ],
+    "health": [
+     "gezondheid"
+    ],
+    "biometric": [
+     "biometrische"
+    ],
+    "criminal": [
+     "strafrechtelijke"
+    ],
+    "consent": [
+     "toestemming"
+    ],
+    "identification number": [
+     "identificatienummer"
+    ]
+   }
+  },
+  {
+   "native_id": "BWBR0003296",
+   "short_name": "Sanctiewet 1977",
+   "aliases": [
+    "sanctiewet 1977",
+    "sanctiewet",
+    "dutch sanctions act"
+   ],
+   "mode": "full",
+   "official_url": "https://wetten.overheid.nl/BWBR0003296",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Sanctiewet 1977",
+   "scope": "Dutch Sanctions Act 1977: sanctions rules, supervision of financial institutions, enforcement",
+   "cite_id": "Stb. 1980, 93",
+   "keywords": {
+    "sanctions": [
+     "sanctie"
+    ],
+    "supervision": [
+     "toezicht"
+    ],
+    "fine": [
+     "boete"
+    ],
+    "freeze": [
+     "bevriezing"
+    ]
+   }
+  }
+ ]
+}

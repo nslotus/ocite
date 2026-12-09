@@ -9,6 +9,7 @@
     python -m citebot key create --name agent
     python -m citebot webhook set | info | delete
     python -m citebot refund <order id>
+    python -m citebot stats [days]
     python -m citebot collect
     python -m citebot poll --seconds 55
     python -m citebot ingest --list
@@ -133,6 +134,14 @@ def main() -> None:
         from citebot.bot import refund_order
 
         print(refund_order(argv[1]))
+        return
+    if argv[0] == "stats":
+        # Sales, use and unanswered questions: stats [days]
+        from citebot.bot import _init_orders
+        from citebot.usage import report
+
+        _init_orders()
+        print(report(int(argv[1]) if len(argv) > 1 else 30))
         return
     if argv[0] == "concepts":
         raise SystemExit(_concepts(argv[1:]))

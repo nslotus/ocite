@@ -23,6 +23,7 @@ import uuid
 from html import escape
 from pathlib import Path
 
+from citebot import usage
 from citebot.ask import (
     Invoice,
     Outgoing,
@@ -39,12 +40,16 @@ from citebot.ask import (
     on_search,
     on_trip,
     on_related,
+    trip_enabled,
+    on_citations,
+    on_cites_command,
     on_unlock,
     on_watch,
     question_keyboard,
     repealed_reply,
     start_keyboard,
     topic_by_id,
+    TRIP_OFF,
 )
 from citebot.charges import charge_used, ledger_has, orders_path
 from citebot.core import cite_query, match_text, render_result, trip
@@ -72,7 +77,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 ALLOWED_UPDATES = json.dumps(["message", "callback_query", "pre_checkout_query"])
 
 START = (
-    "👋 I find the article of EU, Swiss, UK or US law that answers your question, "
+    "👋 I find the article of EU, Swiss, UK, US, Australian, Canadian, Liechtenstein, German, Austrian, Dutch or Estonian law that answers your question, "
     "with its date and official source.\n\n"
     "Ask in ordinary words, or pick a topic below.\n\n"
     "{free}"
@@ -86,14 +91,14 @@ HELP = (
     "💬 A question: when must a data breach be reported\n"
     "📌 An article you know: /cite GDPR 17 or /cite FADP 6 "
     "(a typed AMLA citation is the EU regulation; the Swiss act is /cite GwG)\n"
+    "🔗 Who cites an EU article: /cites MiCA 60\n"
     "🌍 Some countries only: /in ch who must report a suspicion\n"
-    "🧳 A trip: /trip cheese from CH to IT by road\n"
+    "{trip_line}"
     "📄 A file (.txt, .md, .docx, .pdf): the paid reply names the closest articles. Files are not kept.\n\n"
     "Previews are free. A paid reply costs {stars} Telegram Stars.\n\n"
-    "A Swiss article is not presented as the equivalent of an EU article. "
-    "A trip reply gives the travel-register entry; it does not say the trip is allowed.\n\n"
+    "A Swiss article is not presented as the equivalent of an EU article.{trip_note}\n\n"
     "🔔 On an article you have opened, tap Watch to hear when its text on file changes. /watching lists them.\n\n"
-    "/paysupport for a payment problem or a refund. /privacy for what is stored."
+    "/paysupport for a payment problem or a refund. /terms for the terms. /privacy for what is stored."
 )
 
 FREE_LINE = "🎁 Your first full article is free\n"
@@ -112,20 +117,44 @@ UNREADABLE = "I can read typed questions and .txt, .md, .docx or .pdf files. Typ
 _UNREADABLE_KINDS = ("photo", "voice", "audio", "video", "video_note", "sticker", "animation", "location", "contact")
 
 PAYSUPPORT = (
-    "Payment support. If you paid and the reply did not arrive, or arrived broken, reply here "
-    "with what happened and the time you paid. A paid reply that was not delivered is refunded "
-    "in full, in Stars. Refunds are made by the operator, usually within two working days."
+    "Payment support. If you paid and the reply did not arrive, or arrived broken, send /paysupport "
+    "followed by what happened and the time you paid, for example:\n"
+    "/paysupport I paid at 14:05 and nothing arrived\n\n"
+    "A paid reply that was not delivered is refunded in full, in Stars. Refunds are made by the "
+    "operator, usually within two working days."
+)
+SUPPORT_SENT = "Your message is saved for the operator, who usually answers within two working days."
+SUPPORT_NOT_SENT = "That message could not be saved. You may have sent several today; try again tomorrow."
+
+TERMS = (
+    "Terms of use\n\n"
+    "1. What this is. The bot finds and quotes articles of law it holds, with the date on the text and "
+    "the source. It is not legal advice, not a compliance opinion and not an official publication.\n"
+    "2. Accuracy. Only some laws are held. A text can be out of date or incomplete, and a search can "
+    "pick the wrong article. Check the official source before you rely on it.\n"
+    "3. Price. Previews are free.{free} A paid reply costs {stars} Telegram Stars, shown before you pay.\n"
+    "4. Refunds. A paid reply that does not arrive, or arrives broken, is refunded in full in Stars. "
+    "Write /paysupport. Telegram support cannot help with purchases made in this bot.\n"
+    "5. Sources. Each reply carries the notice of its source. Keep it if you pass the text on.\n"
+    "6. Fair use. Do not copy the library in bulk or disrupt the service.\n"
+    "7. Liability. As far as the law allows, the operator is not liable for decisions taken on a reply. "
+    "Nothing here limits a right the law gives you that cannot be given up.\n"
+    "8. Changes. These terms may change; /terms shows the current ones.\n"
+    "9. Operator and contact. This bot is run by VAC Labs. Questions, payment problems and refunds: /paysupport, or hello@vaclabs.ch.\n\n"
+    "What is stored: /privacy"
 )
 
 PRIVACY = (
     "What this bot stores: your chat id with each reply you asked for (the request, the "
     "reply text and the payment id), so a paid reply is delivered once and can be refunded; "
-    "that you used your free article; and the articles you watch. "
+    "that you used your free article; the articles you watch; and what you send with /paysupport. "
     "Uploaded files are read and not kept.\n\n"
+    "A question that finds no article is kept for up to 90 days without your chat id, to decide "
+    "what to add. Use of the bot is counted per day, without saying who.\n\n"
     "Who else reads your messages: the text of a question is sent to TypeSafe (Jev) to find "
     "the articles that answer it, and a hash of the question is cached so the same question "
     "is not sent twice.{llm}\n\n"
-    "Nothing is sold or shared for any other purpose. To have your data deleted, write /paysupport."
+    "Nothing is sold or shared for any other purpose. VAC Labs is responsible for this data. To have it deleted, write /paysupport or hello@vaclabs.ch."
 )
 
 
@@ -141,7 +170,19 @@ def free_unlocks_on() -> bool:
 
 
 def help_text() -> str:
-    return HELP.format(stars=stars_price())
+    on = trip_enabled()
+    return HELP.format(
+        stars=stars_price(),
+        trip_line="🧳 A trip: /trip cheese from CH to IT by road\n" if on else "",
+        trip_note=" A trip reply gives the travel-register entry; it does not say the trip is allowed." if on else "",
+    )
+
+
+def terms_text() -> str:
+    free = " Your first single article is free." if free_unlocks_on() else ""
+    text = TERMS.format(stars=stars_price(), free=free)
+    url = os.environ.get("TERMS_URL", "").strip()
+    return f"{text}\n\nFull terms: {url}" if url else text
 
 
 def privacy_text() -> str:
@@ -290,6 +331,7 @@ def _handle(token: str, update: dict) -> None:
         _on_paid(token, chat_id, _command_rest(text))
         return
     if _is_command(text, "/start"):
+        usage.count("start")
         _send(token, chat_id, start_text(chat_id), start_keyboard())
         return
     if _is_command(text, "/help"):
@@ -299,7 +341,17 @@ def _handle(token: str, update: dict) -> None:
         _emit(token, chat_id, on_watching(chat_id))
         return
     if _is_command(text, "/paysupport"):
-        _send(token, chat_id, PAYSUPPORT)
+        _on_support(token, chat_id, _command_rest(text).strip())
+        return
+    if _is_command(text, "/terms"):
+        _send(token, chat_id, terms_text())
+        return
+    if _is_command(text, "/myid"):
+        _send(token, chat_id, f"Your chat id is {chat_id}.")
+        return
+    # Anyone else gets the unknown-command answer below.
+    if _is_command(text, "/stats") and chat_id == usage.owner_id():
+        _send(token, chat_id, usage.report()[:4000])
         return
     if _is_command(text, "/privacy"):
         _send(token, chat_id, privacy_text())
@@ -310,7 +362,13 @@ def _handle(token: str, update: dict) -> None:
             return
         _quote(token, chat_id, _command_rest(text))
         return
+    if _is_command(text, "/cites"):
+        _emit(token, chat_id, on_cites_command(_command_rest(text)))
+        return
     if _is_command(text, "/trip"):
+        if not trip_enabled():
+            _send(token, chat_id, TRIP_OFF)
+            return
         if not _command_rest(text).strip():
             _send(token, chat_id, TRIP_USAGE, question_keyboard("travel"))
             return
@@ -365,13 +423,44 @@ def _command_rest(text: str) -> str:
     return parts[1] if len(parts) > 1 else ""
 
 
+def _on_support(token: str, chat_id: int, message: str) -> None:
+    """/paysupport alone explains; with words it is kept and passed to the operator."""
+    if not message:
+        _send(token, chat_id, PAYSUPPORT)
+        return
+    if not usage.save_support(chat_id, message):
+        _send(token, chat_id, SUPPORT_NOT_SENT)
+        return
+    owner = usage.owner_id()
+    if owner is not None:
+        try:
+            _send(token, owner, f"Support message from chat {chat_id}\n"
+                                f"Latest order: {_latest_paid_order(chat_id) or 'none'}\n\n{message[:1000]}")
+        except (OSError, RuntimeError):
+            pass  # kept in the database; /stats shows it
+    _send(token, chat_id, SUPPORT_SENT)
+
+
+def _latest_paid_order(chat_id: int) -> str | None:
+    """The order id `python -m citebot refund` takes."""
+    con = sqlite3.connect(orders_path())
+    try:
+        row = con.execute("select id from orders where chat_id = ? and asset = 'XTR' order by created_at desc limit 1",
+                          (chat_id,)).fetchone()
+    finally:
+        con.close()
+    return None if row is None else row[0]
+
+
 def _on_trip(token: str, chat_id: int, rest: str) -> None:
     _emit(token, chat_id, on_trip(rest))
 
 
 def _quote(token: str, chat_id: int, text: str) -> None:
     item = cite_query(text)
+    usage.count("cite")
     if item is None:
+        usage.miss("citation", text)
         _send(token, chat_id, CITE_MISS)
         return
     if item.link_only:
@@ -406,6 +495,7 @@ def _invoice(token: str, chat_id: int, request: str, preview: str, body: str, fo
              free_ok: bool = False) -> None:
     """`body` is Telegram HTML; it is stored and sent only after payment."""
     order_id = uuid.uuid4().hex[:16]
+    usage.count("invoice")
     _save_order(order_id, chat_id, request, body, follow)
     if pack_demo_mode():
         # A demo pack may hold text that is not sold, so it never takes real Stars.
@@ -770,6 +860,7 @@ def _dispatch(chat_id: int, data: str) -> Outgoing:
         _kind, topic_id, index = data.split(":", 2)
         return on_question(topic_id, int(index))
     if data.startswith("open:"):
+        usage.count("unlock tap")
         _kind, _side, instrument, article = data.split(":", 3)
         return on_unlock(instrument, article)
     if data.startswith("buy:"):
@@ -796,6 +887,9 @@ def _dispatch(chat_id: int, data: str) -> Outgoing:
     if data.startswith("eq:"):
         _kind, _side, instrument, article = data.split(":", 3)
         return on_equivalent(instrument, article)
+    if data.startswith("cit:"):
+        _kind, _side, instrument, article = data.split(":", 3)
+        return on_citations(instrument, article)
     if data.startswith("rel:"):
         _kind, _side, instrument, article = data.split(":", 3)
         return on_related(instrument, article)

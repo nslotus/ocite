@@ -1,0 +1,200 @@
+{
+ "jurisdiction": "at",
+ "code": "AT",
+ "suffix_upper": false,
+ "name": "Austria",
+ "adjective": "Austrian",
+ "law_noun": "Austrian federal law",
+ "source_name": "RIS",
+ "licence": "at-ris-ccby",
+ "languages": {
+  "de": "German"
+ },
+ "official_languages": [
+  "de"
+ ],
+ "language_note": "",
+ "article_label": "§ {n}",
+ "id_label": "{id}",
+ "official_title": {
+  "template": "{title}"
+ },
+ "lead": "This is Austrian federal law: {label} of the {act}.",
+ "lead_fallback": "This is Austrian federal law: {label} of the {act}.",
+ "body_style": "lines",
+ "heading_style": "as_printed",
+ "anchor_urls": false,
+ "equivalent_with": "",
+ "translations": {},
+ "explain": true,
+ "id_style": "alias",
+ "cite_priority": 10,
+ "eu_member": true,
+ "empty_text_is_repealed": true,
+ "search_stem": false,
+ "detect": {
+  "names": [
+   "austria",
+   "österreich"
+  ],
+  "codes": [
+   "AT"
+  ],
+  "regulators": []
+ },
+ "note": "native_id is the RIS Gesetzesnummer. German text only. PDFs are saved by hand; see ingest/at_ris.py.",
+ "instruments": [
+  {
+   "native_id": "20009769",
+   "short_name": "FM-GwG",
+   "aliases": [
+    "fm-gwg",
+    "fmgwg",
+    "austrian aml act",
+    "finanzmarkt-geldwäschegesetz"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20009769",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Finanzmarkt-Geldwäschegesetz (FM-GwG)",
+   "scope": "Austrian Financial Markets Anti-Money Laundering Act: customer due diligence, reporting, record keeping, crypto-asset service providers",
+   "cite_id": "BGBl. I Nr. 118/2016",
+   "keywords": {
+    "due diligence": [
+     "sorgfaltspflichten"
+    ],
+    "customer": [
+     "kunden"
+    ],
+    "report": [
+     "meldung"
+    ],
+    "suspicious": [
+     "verdacht"
+    ],
+    "records": [
+     "aufbewahrung"
+    ],
+    "politically": [
+     "politisch"
+    ],
+    "beneficial": [
+     "wirtschaftlich"
+    ],
+    "wallet": [
+     "wallet"
+    ],
+    "crypto": [
+     "kryptowerte"
+    ]
+   }
+  },
+  {
+   "native_id": "20010182",
+   "short_name": "ZaDiG",
+   "aliases": [
+    "zadig",
+    "zadig 2018",
+    "austrian payment services act",
+    "zahlungsdienstegesetz"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010182",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Zahlungsdienstegesetz 2018 (ZaDiG 2018)",
+   "scope": "Austrian Payment Services Act 2018: payment institutions, safeguarding, payment user rights, liability, strong customer authentication",
+   "cite_id": "BGBl. I Nr. 17/2018",
+   "keywords": {
+    "payment": [
+     "zahlungsdienste",
+     "zahlung"
+    ],
+    "authorisation": [
+     "konzession"
+    ],
+    "safeguarding": [
+     "sicherung"
+    ],
+    "liability": [
+     "haftung"
+    ],
+    "authentication": [
+     "authentifizierung"
+    ],
+    "unauthorised": [
+     "nicht autorisiert"
+    ]
+   }
+  },
+  {
+   "native_id": "20012654",
+   "short_name": "MiCA-VVG",
+   "aliases": [
+    "mica-vvg",
+    "micavvg",
+    "mica vvg",
+    "austrian mica act"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20012654",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "MiCA-Verordnung-Vollzugsgesetz (MiCA-VVG)",
+   "scope": "Austrian act applying MiCA: the FMA's powers, supervision, penalties and transition for crypto-asset issuers and service providers",
+   "cite_id": "BGBl. I Nr. 111/2024",
+   "keywords": {
+    "crypto": [
+     "kryptowerte"
+    ],
+    "supervision": [
+     "aufsicht"
+    ],
+    "penalty": [
+     "strafe"
+    ],
+    "transition": [
+     "übergang"
+    ]
+   }
+  },
+  {
+   "native_id": "10001597",
+   "short_name": "DSG AT",
+   "aliases": [
+    "dsg at",
+    "at dsg",
+    "austrian data protection act",
+    "datenschutzgesetz österreich"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001597",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Datenschutzgesetz (DSG)",
+   "scope": "Austrian Data Protection Act: constitutional right to data protection, GDPR supplements, the data protection authority, remedies",
+   "cite_id": "BGBl. I Nr. 165/1999",
+   "keywords": {
+    "data protection": [
+     "datenschutz"
+    ],
+    "personal data": [
+     "personenbezogene"
+    ],
+    "consent": [
+     "einwilligung"
+    ],
+    "complaint": [
+     "beschwerde"
+    ],
+    "image": [
+     "bildaufnahme"
+    ],
+    "children": [
+     "kind"
+    ]
+   }
+  }
+ ]
+}

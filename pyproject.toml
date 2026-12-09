@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "citebot"
 version = "1.0.0"
-description = "Name the held EU, Swiss, UK or US article, with its version date and source. Not a compliance opinion."
+description = "Name the held EU, Swiss, UK, US, Australian, Canadian, Liechtenstein, German, Austrian, Dutch or Estonian article, with its version date and source. Not a compliance opinion."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
@@ -27,7 +27,7 @@ dependencies = [
 Repository = "https://github.com/nslotus/ocite"
 
 [project.optional-dependencies]
-ingest = ["beautifulsoup4>=4.12"]  # only for reading SSO pages when building a pack
+ingest = ["beautifulsoup4>=4.12", "pdfplumber>=0.11"]  # only for building a pack (SSO pages; Liechtenstein and Austrian PDFs)
 
 [project.scripts]
 citebot = "citebot.__main__:main"

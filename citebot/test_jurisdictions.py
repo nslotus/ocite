@@ -91,7 +91,7 @@ class RegistryTest(unittest.TestCase):
                 self.assertTrue(inst.short_name and inst.aliases and inst.official_url and inst.scope, inst.native_id)
                 self.assertIsInstance(inst.required, bool)
                 self.assertGreater(inst.max_age_days, 0)
-        self.assertEqual([j.code for j in jurisdictions.all_jurisdictions()], ["TR", "EU", "CH", "GB", "US"])
+        self.assertEqual([j.code for j in jurisdictions.all_jurisdictions()], ["TR", "EU", "CH", "GB", "US", "AU", "CA", "LI", "DE", "AT", "NL", "EE"])
 
     def test_old_alias_names_still_work(self) -> None:
         from citebot import aliases
@@ -507,6 +507,20 @@ class LinkOnlyTest(_Packs):
         self.assertIn("Text not held (publisher's terms)", reply.text)
         self.assertIsNone(reply.keyboard)
         self.assertIsNone(reply.invoice)
+
+
+def setUpModule() -> None:
+    # Searches are counted; keep that out of the real orders database.
+    from tempfile import mkdtemp
+    from unittest import mock
+
+    global _ORDERS
+    _ORDERS = mock.patch.dict(os.environ, {"ORDERS_DB": os.path.join(mkdtemp(), "orders.db")})
+    _ORDERS.start()
+
+
+def tearDownModule() -> None:
+    _ORDERS.stop()
 
 
 if __name__ == "__main__":

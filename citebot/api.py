@@ -27,7 +27,7 @@ from citebot.core import (
 )
 from citebot.envfile import load_env
 from citebot.extract import extract
-from citebot.gate import GateDenied, authenticate, charged_usd, collect
+from citebot.gate import GateDenied, authenticate, charged_usd, collect, guard, payments_open
 from citebot.pack import connect, pack_path, require_publishable, require_safe_demo, require_strict
 from citebot.pay import fetch_events, fetch_receipt_from, ton_address, ton_usd_price, usdc_address
 from citebot.pricing import quote_micro
@@ -88,11 +88,10 @@ def create_app() -> FastAPI:
         title="Ocite",
         version="1.0.0",
         description=(
-            "Names a held EU, Swiss, UK or US article. "
+            "Names a held EU, Swiss, UK, US, Australian, Canadian, Liechtenstein, German, Austrian, Dutch or Estonian article. "
             + DISCLAIMER
-            + " A miss is free. A hit costs the configured price, taken from the key's free tier, "
-            "its prepaid balance, or an x402 USDC payment on Base. "
-            "Demo mode is the default and does not move funds."
+            + " A miss is free. A hit costs the configured price, taken from the key's free calls. "
+            "Paid calls (prepaid balance, x402 USDC on Base) are not open yet."
         ),
     )
     app.add_middleware(
@@ -155,13 +154,36 @@ def create_app() -> FastAPI:
             "disclaimer": DISCLAIMER,
         }
 
+    @app.get("/v1/citations", tags=["cite"])
+    def citations_get(instrument: str, article: str) -> dict:
+        """For an EU article, the national articles that cite it; for a national one, the EU articles it
+        cites. Names and headings only, free, no key. A citation is not a finding of equivalence."""
+        from citebot import citations, jurisdictions as _j
+        from citebot.sources import source_notice
+
+        item = cite_article(instrument, article)
+        if item is None or item.link_only:
+            return {"held": False, "direction": None, "links": [], "disclaimer": DISCLAIMER}
+        return {
+            "held": True,
+            "direction": "cited_by" if item.jurisdiction == "EU" else "cites",
+            "links": [
+                {"jurisdiction": hit.jurisdiction, "id": hit.instrument_id, "article": hit.article,
+                 "label": _j.article_label(hit.jurisdiction, hit.article, hit.instrument_id), "heading": hit.heading,
+                 "url": hit.url, "version_date": hit.text_date,
+                 "source_notice": source_notice(hit.jurisdiction, hit.instrument_id)}
+                for hit in citations.linked(item)
+            ],
+            "disclaimer": DISCLAIMER,
+        }
+
     @app.get("/llms.txt", tags=["service"], response_class=PlainTextResponse)
     def llms_txt() -> str:
         return _llms_text()
 
     @app.post("/v1/keys", tags=["account"])
     def new_key(body: KeyIn) -> dict:
-        """Get an API key with no balance. Top it up with USDC, TON or USDT, then call the paid routes."""
+        """Get an API key with a few free calls. Paid calls are not open yet."""
         if mode() == "demo":
             # Demo mode accepts unsigned payments, so no key is issued on a demo server.
             raise GateDenied(503, "Key issuing is closed on a server in demo mode.")
@@ -176,7 +198,7 @@ def create_app() -> FastAPI:
             status_code=201,
             content={
                 "api_key": token,
-                "note": "Shown once. Send it as 'Authorization: Bearer <key>' or 'X-API-Key'. Top up at POST /v1/credits/topup.",
+                "note": "Shown once. Send it as 'Authorization: Bearer <key>' or 'X-API-Key'. It has a small number of free calls; paid calls and top-ups are not open yet, so do not send funds.",
                 "account": _account(key),
                 "disclaimer": DISCLAIMER,
             },
@@ -195,6 +217,9 @@ def create_app() -> FastAPI:
         x_api_key: str | None = Header(default=None),
     ) -> dict:
         key = _key(authorization, x_api_key)
+        if not payments_open():
+            log_request(key.prefix, "/v1/credits/topup", 403, 0, "topup_closed")
+            raise GateDenied(403, "Top-ups are not open yet. Do not send funds.")
         asset = body.asset.strip().upper()
         try:
             if asset == "USDC":
@@ -445,6 +470,11 @@ def _paid(route, request, authorization, x_api_key, payment_header, description,
         log_request("", route, denied.status, 0, outcome)
         raise
     try:
+        guard(key, route)
+    except GateDenied as denied:
+        log_request(key.prefix, route, denied.status, 0, "rate_limited")
+        raise
+    try:
         result = work()
     except sqlite3.OperationalError as exc:
         log_request(key.prefix, route, 503, 0, "pack_missing")
@@ -471,7 +501,7 @@ def _llms_text() -> str:
     return (
         "# Ocite\n"
         "\n"
-        "> Names the held EU, Swiss, UK or US article for a citation or a plain question, with the text, its version date, the official source link and the licence notice. A citation lookup, not legal advice. A miss is free.\n"
+        "> Names the held EU, Swiss, UK, US, Australian, Canadian, Liechtenstein, German, Austrian, Dutch or Estonian article for a citation or a plain question, with the text, its version date, the official source link and the licence notice. A citation lookup, not legal advice. A miss is free.\n"
         "\n"
         "## Use\n"
         "\n"
@@ -480,13 +510,16 @@ def _llms_text() -> str:
         "- Two regimes: POST /v1/compare. Quote both sides with their dates. Do not claim equivalence.\n"
         "- A contract or policy: POST /v1/match.\n"
         "- What is held: GET /v1/instruments (free, no key).\n"
+        "- Who cites an EU article: GET /v1/citations?instrument=MiCA&article=60 (free, no key). For a German, Austrian, Liechtenstein or Estonian article it lists the EU articles cited. Say 'cites', never 'implements'.\n"
         "- Always quote the date, source URL and notice returned, and say it is not legal advice.\n"
         "\n"
         "## Get a key\n"
         "\n"
-        "- POST /v1/keys returns a key (when the operator has opened it), then POST /v1/credits/topup with USDC (Base), TON or USDT. Send the key as 'Authorization: Bearer <key>' or 'X-API-Key'.\n"
+        "- POST /v1/keys returns a key with a small number of free calls (when the operator has opened it). Send the key as 'Authorization: Bearer <key>' or 'X-API-Key'.\n"
+        "- Paid calls are not open yet: when the free calls are used up, calls that cost money are refused. Do not send funds to any address; top-ups are closed.\n"
+        "- Free keys also have a small daily allowance for search and document matching.\n"
         "\n"
-        f"## Prices (USD per successful call)\n\n- cite {prices['cite']}\n- match {prices['match']}\n- compare {prices['compare']}\n- search preview free; misses free\n\n"
+        f"## Prices (USD per successful call, once paid calls open)\n\n- cite {prices['cite']}\n- match {prices['match']}\n- compare {prices['compare']}\n- search preview free; misses free\n\n"
         "## Links\n\n- /docs\n- /openapi.json\n- /mcp (MCP over HTTP)\n- /v1/instruments\n\n"
         "## Limits\n\n" + DISCLAIMER + "\n"
     )

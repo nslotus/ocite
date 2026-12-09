@@ -409,7 +409,8 @@ class RepealedTest(_PortPackBase):
 
         with mock.patch.dict(os.environ, {"BILLING_DB": str(Path(self.tmp.name) / "billing.db"),
                                           "ORDERS_DB": str(Path(self.tmp.name) / "orders.db"),
-                                          "X402_MODE": "demo", "FREE_TIER_CALLS": "0"}):
+                                          "X402_MODE": "demo", "FREE_TIER_CALLS": "0",
+                                          "X402_ALLOW_UNSETTLED": "1"}):
             _key, token = create_key("agent")
             client = TestClient(create_app())
             headers = {"Authorization": f"Bearer {token}"}
@@ -471,6 +472,20 @@ class OfflineFlagTest(unittest.TestCase):
 
         with TemporaryDirectory() as tmp, mock.patch("sys.stderr"):
             self.assertEqual(_ingest(["fedlex-txt", "--raw", str(Path(tmp) / "r"), "--akn", str(Path(tmp) / "a")]), 2)
+
+
+def setUpModule() -> None:
+    # Searches are counted; keep that out of the real orders database.
+    from tempfile import mkdtemp
+    from unittest import mock
+
+    global _ORDERS
+    _ORDERS = mock.patch.dict(os.environ, {"ORDERS_DB": os.path.join(mkdtemp(), "orders.db")})
+    _ORDERS.start()
+
+
+def tearDownModule() -> None:
+    _ORDERS.stop()
 
 
 if __name__ == "__main__":

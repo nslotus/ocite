@@ -177,7 +177,11 @@ def _mtime(path: Path) -> str:
 
 
 _ARTICLE = re.compile(r'<div class="eli-subdivision" id="art_([0-9]+[a-z]*)">')
-_DIV = re.compile(r"<div\b|</div>")
+# A self-closing <div/> (empty table cells in CRR) opens nothing: counted, an article never ends.
+_DIV = re.compile(r"<div\b(?![^<>]*/>)|</div>")
+# Formulas are published as pictures. Say so, rather than leave a gap that reads as complete.
+_PICTURE = re.compile(r"<img\b[^>]*>")
+PICTURE_NOTE = " [formula or figure not shown: see the official text] "
 # Amendment markers (▼B, ▼M1, ►C1 ... ◄): where an amendment starts and ends, not text.
 _MARKER_BLOCK = re.compile(r'<p class="(?:modref|arrow|footnote|oj-note)"[^>]*>.*?</p>', re.S)
 # An opening arrow carries a code (B, M1, C2, A3); the closing arrow ◄ never does, so the
@@ -208,9 +212,19 @@ def _element(html: str, start: int) -> str:
             return html[start:found.end()]
     return html[start:]
 
+# Data tables only: a ruled border, or oj-table. Unruled tables lay out the OJ's numbered lists.
+_DATA_TABLE = re.compile(r'<table\b[^>]*(?:border="1"|class="oj-table")[^>]*>.*?</table>', re.S)
+
+
+def _ruled(table: re.Match) -> str:
+    """Keep cells and rows apart: run together, a table of risk weights cannot be read."""
+    marked = re.sub(r"</t[dh]>(\s*<t[dh]\b)", r" | \1", table.group(0))
+    return re.sub(r"</tr>((?:\s|</?tbody>|</?thead>)*<tr\b)", r" ‖ \1", marked)
+
 
 def _text(fragment: str) -> str:
-    cleaned = _POWER.sub(r"^\1", _NOTE_REF.sub("", _MARKER_BLOCK.sub(" ", fragment)))
+    fragment = _DATA_TABLE.sub(_ruled, fragment)
+    cleaned = _POWER.sub(r"^\1", _NOTE_REF.sub("", _MARKER_BLOCK.sub(" ", _PICTURE.sub(PICTURE_NOTE, fragment))))
     plain = unescape(re.sub(r"<[^>]+>", " ", cleaned)).replace("\xa0", " ")
     return " ".join(_MARKER.sub(" ", _CLOSER.sub("", plain)).split())
 

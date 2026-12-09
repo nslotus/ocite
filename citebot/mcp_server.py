@@ -26,7 +26,7 @@ from citebot.core import (
 )
 from citebot.envfile import load_env
 from citebot.extract import extract
-from citebot.gate import GateDenied, authenticate, collect
+from citebot.gate import GateDenied, authenticate, collect, guard
 
 PROTOCOL = "2025-06-18"
 _SUPPORTED = {PROTOCOL, "2024-11-05"}
@@ -39,7 +39,7 @@ _PAYMENT = {
 TOOLS = [
     {
         "name": "cite",
-        "description": "Name one held EU, Swiss, UK or US article. A miss is free. Not a compliance opinion.",
+        "description": "Name one held EU, Swiss, UK, US, Australian, Canadian, Liechtenstein, German, Austrian, Dutch or Estonian article. A miss is free. Not a compliance opinion.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -149,6 +149,11 @@ def _call(msg_id, params: dict, token: str | None, payment_header: str | None, r
     except GateDenied as denied:
         log_request("", "mcp", denied.status, 0, "unauthorized" if denied.status == 401 else "rate_limited")
         return _error(msg_id, -32001 if denied.status == 401 else -32029, denied.detail)
+    try:
+        guard(key, "mcp/" + name)
+    except GateDenied as denied:
+        log_request(key.prefix, "mcp/" + name, denied.status, 0, "rate_limited")
+        return _error(msg_id, -32029, denied.detail)
     signature = str(arguments.get("payment_signature") or payment_header or "")
     try:
         if name == "cite":

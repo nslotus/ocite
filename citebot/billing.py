@@ -390,6 +390,23 @@ def _event_micro(events: list[dict], event_id: str, asset: str, ton_usd: float |
     raise BillingError("The transfer amount could not be read.")
 
 
+def costly_calls_today(prefix: str, routes: tuple[str, ...]) -> tuple[int, int]:
+    """(this key's, all self-serve keys') answered calls today on routes that can cost a model call."""
+    ensure_schema()
+    marks = ",".join("?" for _ in routes)
+    con = _connect()
+    try:
+        row = con.execute(
+            "select coalesce(sum(r.key_prefix = ?), 0), count(*) from requests r "
+            "join keys k on k.key_prefix = r.key_prefix where k.name like 'self:%' and r.status = 200 "
+            f"and r.route in ({marks}) and date(r.created_at) = date('now')",
+            (prefix, *routes),
+        ).fetchone()
+    finally:
+        con.close()
+    return int(row[0]), int(row[1])
+
+
 def _hash(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 

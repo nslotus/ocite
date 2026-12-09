@@ -305,7 +305,9 @@ def build_from(records, dest: Path, edges=(), allow_unchecked: bool = False, inc
             if expression.licence_id not in rows:
                 raise ValueError(f"{expression.expr_uri}: licence {expression.licence_id} is not in licences.json")
             count += insert(con, work, expression, provisions)
-        for edge in edges:
+        from citebot import citations
+
+        for edge in [*edges, *citations.edges(con)]:
             con.execute(
                 f"insert into provision_edges ({', '.join(EDGE_COLUMNS)}) "
                 f"values ({', '.join('?' for _ in EDGE_COLUMNS)})",

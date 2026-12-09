@@ -194,6 +194,142 @@
    "scope": "US FinCEN rules for broker-dealers in securities: AML programs, customer identification, suspicious activity reports",
    "cite_id": "31 C.F.R. Part 1023",
    "label": "§ 1023.{n}"
+  },
+  {
+   "native_id": "cfr-31-501",
+   "short_name": "31 CFR 501",
+   "aliases": [
+    "31 cfr 501",
+    "ofac reporting regulations",
+    "rppr"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ecfr.gov/current/title-31/part-501",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "OFAC reporting, procedures and penalties regulations: Part 501, Title 31 CFR",
+   "scope": "US OFAC procedures: reporting blocked property and rejected transactions, recordkeeping, licences, penalties. This is the regulation text, not the OFAC sanctions lists.",
+   "cite_id": "31 C.F.R. Part 501",
+   "label": "§ 501.{n}"
+  },
+  {
+   "native_id": "cfr-31-510",
+   "short_name": "31 CFR 510",
+   "aliases": [
+    "31 cfr 510",
+    "north korea sanctions regulations"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ecfr.gov/current/title-31/part-510",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "North Korea Sanctions Regulations: Part 510, Title 31 CFR",
+   "scope": "US sanctions on North Korea: blocking, prohibited transactions, licences. This is the regulation text, not the OFAC sanctions lists.",
+   "cite_id": "31 C.F.R. Part 510",
+   "label": "§ 510.{n}"
+  },
+  {
+   "native_id": "cfr-31-515",
+   "short_name": "31 CFR 515",
+   "aliases": [
+    "31 cfr 515",
+    "cuban assets control regulations",
+    "cacr"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ecfr.gov/current/title-31/part-515",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "Cuban Assets Control Regulations: Part 515, Title 31 CFR",
+   "scope": "US sanctions on Cuba: prohibited transactions, travel and remittances, licences. This is the regulation text, not the OFAC sanctions lists.",
+   "cite_id": "31 C.F.R. Part 515",
+   "label": "§ 515.{n}"
+  },
+  {
+   "native_id": "cfr-31-560",
+   "short_name": "31 CFR 560",
+   "aliases": [
+    "31 cfr 560",
+    "iranian transactions and sanctions regulations",
+    "itsr"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ecfr.gov/current/title-31/part-560",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "Iranian Transactions and Sanctions Regulations: Part 560, Title 31 CFR",
+   "scope": "US sanctions on Iran: prohibited exports, services and investment, licences. This is the regulation text, not the OFAC sanctions lists.",
+   "cite_id": "31 C.F.R. Part 560",
+   "label": "§ 560.{n}"
+  },
+  {
+   "native_id": "cfr-31-578",
+   "short_name": "31 CFR 578",
+   "aliases": [
+    "31 cfr 578",
+    "cyber related sanctions regulations"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ecfr.gov/current/title-31/part-578",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "Cyber-Related Sanctions Regulations: Part 578, Title 31 CFR",
+   "scope": "US cyber-related sanctions: blocking of persons engaged in malicious cyber activity. This is the regulation text, not the OFAC sanctions lists.",
+   "cite_id": "31 C.F.R. Part 578",
+   "label": "§ 578.{n}"
+  },
+  {
+   "native_id": "cfr-31-587",
+   "short_name": "31 CFR 587",
+   "aliases": [
+    "31 cfr 587",
+    "russian harmful foreign activities sanctions regulations",
+    "russia sanctions regulations"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ecfr.gov/current/title-31/part-587",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "Russian Harmful Foreign Activities Sanctions Regulations: Part 587, Title 31 CFR",
+   "scope": "US sanctions on Russia: blocking, prohibited transactions, licences. This is the regulation text, not the OFAC sanctions lists.",
+   "cite_id": "31 C.F.R. Part 587",
+   "label": "§ 587.{n}"
+  },
+  {
+   "native_id": "cfr-31-594",
+   "short_name": "31 CFR 594",
+   "aliases": [
+    "31 cfr 594",
+    "global terrorism sanctions regulations"
+   ],
+   "mode": "full",
+   "official_url": "https://www.ecfr.gov/current/title-31/part-594",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "Global Terrorism Sanctions Regulations: Part 594, Title 31 CFR",
+   "scope": "US counter-terrorism sanctions: blocking, prohibited transactions, licences. This is the regulation text, not the OFAC sanctions lists.",
+   "cite_id": "31 C.F.R. Part 594",
+   "label": "§ 594.{n}"
+  },
+  {
+   "native_id": "usc-50",
+   "short_name": "IEEPA",
+   "aliases": [
+    "ieepa",
+    "international emergency economic powers act",
+    "50 usc",
+    "50 u.s.c."
+   ],
+   "mode": "full",
+   "official_url": "https://uscode.house.gov/browse/prelim@title50",
+   "required": true,
+   "max_age_days": 120,
+   "title_en": "International Emergency Economic Powers Act (50 United States Code, chapter 35)",
+   "scope": "US International Emergency Economic Powers Act: presidential sanctions powers, civil and criminal penalties.",
+   "cite_id": "50 U.S.C.",
+   "articles_kept": [
+    "1701..1710"
+   ]
   }
  ],
  "suffix_upper": true,

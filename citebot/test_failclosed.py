@@ -283,6 +283,7 @@ class TripPreviewTest(FailClosedTest):
             read_from="can I bring parmesan from Switzerland to Italy", on_date="2026-11-24",
         )
 
+    @mock.patch.dict("os.environ", {"TRIP_ENABLED": "1"})  # /trip is off unless this is set
     def test_trip_shows_a_free_preview_and_no_invoice_until_unlock(self) -> None:
         with mock.patch("citebot.ask.trip_probability", return_value=0.95), mock.patch(
             "citebot.ask.trip", return_value=self._trip_reply()
@@ -329,6 +330,7 @@ class TripPreviewTest(FailClosedTest):
         self.assertNotIn("OUT OF SCOPE:", paid)
         self.assertNotIn("Route: from", paid)
 
+    @mock.patch.dict("os.environ", {"TRIP_ENABLED": "1"})  # /trip is off unless this is set
     def test_no_matching_rule_says_nothing_held_and_sends_no_invoice(self) -> None:
         with mock.patch("citebot.ask.trip_probability", return_value=0.95), mock.patch(
             "citebot.ask.trip", return_value=self._trip_reply(charge=False)

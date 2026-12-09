@@ -8,13 +8,14 @@ escaped by the bot before sending.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sqlite3
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
-from citebot import concepts, jurisdictions
+from citebot import citations, concepts, jurisdictions, usage
 from citebot.core import not_held_text, search_scope, trip
 from citebot.crosswalk import equivalent_for
 from citebot.explain import explain_text, llm_configured
@@ -47,9 +48,9 @@ TRIP_ROUTE_FLOOR = 0.7
 
 _TOPICS = Path(__file__).resolve().parent / "topics.json"
 _NOTHING_HELD = (
-    "No article held answers this, so nothing is offered for sale. The pack holds EU and "
-    "Swiss law on data protection, anti-money laundering, payments, crypto-assets and "
-    "financial services. For a trip, use /trip.\n\n"
+    "No article held answers this, so nothing is offered for sale. The pack holds law on data "
+    "protection, anti-money laundering, payments, crypto-assets and financial services from the "
+    "EU, Switzerland, the UK, the US and other countries.\n\n"
     "Try other words, name an article (/cite GDPR 17), or open /start to browse topics."
 )
 _PREVIEW = "Here is what answers this. Previews are free; tap to unlock the full text."
@@ -77,8 +78,17 @@ class Outgoing:
     pending: Invoice | None = None
 
 
+TRIP_OFF = "Trip lookups are switched off for now. Ask about a law, or open /start to browse topics."
+
+
+def trip_enabled() -> bool:
+    """/trip is off unless TRIP_ENABLED=1: its paid reply has not been tested end to end."""
+    return os.environ.get("TRIP_ENABLED", "").strip() == "1"
+
+
 def topics() -> list[dict]:
-    return json.loads(_TOPICS.read_text(encoding="utf-8"))["topics"]
+    found = json.loads(_TOPICS.read_text(encoding="utf-8"))["topics"]
+    return found if trip_enabled() else [topic for topic in found if topic["id"] != "travel"]
 
 
 def topic_by_id(topic_id: str) -> dict | None:
@@ -128,7 +138,7 @@ def on_free_text(text: str) -> Outgoing:
     """A plain message goes to law search unless Jev is fairly sure it is a trip question."""
     if bare_article(text) is not None or cite(text) is not None:
         return _search(text)
-    probability = trip_probability(text)
+    probability = trip_probability(text) if trip_enabled() else None  # off: no Jev call, plain law search
     if probability is not None and probability >= TRIP_ROUTE_FLOOR:
         return _trip(text)
     return _search(text)
@@ -197,6 +207,58 @@ def on_related(instrument: str, article: str) -> Outgoing:
     return Outgoing(text, _unlock_keyboard(hits), html=True)
 
 
+_LINKS_SHOWN = 20
+_LINKS_BUTTONS = 6
+
+
+def on_citations(instrument: str, article: str) -> Outgoing:
+    item = cite(f"{instrument} {article}")
+    return Outgoing("Not held.") if item is None else _citations(item)
+
+
+def on_cites_command(text: str) -> Outgoing:
+    """/cites MiCA 60: the national sections that cite it. /cites KMAG 50: what it cites."""
+    if not text.strip():
+        return Outgoing("Add an act and an article, for example:\n/cites MiCA 60\n/cites GwG DE 12")
+    usage.count("cites")
+    item = cite(text)
+    if item is None or item.link_only:
+        usage.miss("citation", text)
+        return Outgoing("I don't have that one on file. Check the act and the number, for example /cites MiCA 60.")
+    return _citations(item)
+
+
+def _citations(item: Named) -> Outgoing:
+    """Names and headings only, free; each text is unlocked like any other."""
+    name = f"{short_name(item)} {article_label(item)}"
+    hits = citations.linked(item)
+    eu = item.jurisdiction == "EU"
+    if not eu and not citations.read_from(item.jurisdiction):
+        return Outgoing("Citations of EU law are only read from German, Austrian, Liechtenstein and Estonian law, "
+                        f"so I cannot say what {name} cites.")
+    if not hits:
+        none = (f"I found no German, Austrian, Liechtenstein or Estonian section on file that cites {name} by number."
+                if eu else f"I found no EU article on file that {name} cites by number.")
+        return Outgoing(f"{none}\nA law can also refer to it by a defined name, which is not read.")
+    head = f"Sections on file that cite {name}:" if eu else f"EU articles on file that {name} cites:"
+    lines = [escape(head), ""]
+    for hit in hits[:_LINKS_SHOWN]:
+        flag = "" if hit.jurisdiction == "EU" else f"{hit.jurisdiction} · "
+        lines.append(escape(f"• {flag}{short_name(hit)} {article_label(hit)} {hit.heading}".rstrip()))
+    if len(hits) > _LINKS_SHOWN:
+        lines.append(escape(f"… and {len(hits) - _LINKS_SHOWN} more."))
+    lines += ["", escape("A citation is not a finding that one law implements or equals the other.")]
+    return Outgoing("\n".join(lines), _unlock_keyboard(hits[:_LINKS_BUTTONS]), html=True)
+
+
+def _links_label(article: dict) -> str | None:
+    item = cite(f"{article['instrument_id']} {article['article']}")
+    count = 0 if item is None else citations.link_count(item)
+    if not count:
+        return None
+    return f"Cited by national law ({count})" if item.jurisdiction == "EU" else f"EU articles it cites ({count})"
+
+
 def on_full_text(item: Named) -> Outgoing:
     """The whole article. The bot calls this only for an article this chat has paid for."""
     from citebot.present import full_text_chunks
@@ -255,6 +317,9 @@ def followup_keyboard(follow: dict) -> dict | None:
         row.append({"text": "Related", "callback_data": f"rel:{ref}"})
         rows.append(row)
         rows.append([{"text": prefix + "🔔 Watch changes", "callback_data": f"wat:{ref}"}])
+        links = _links_label(article)
+        if links:
+            rows.append([{"text": prefix + links, "callback_data": f"cit:{ref}"}])
         if article.get("en"):
             rows.append([{"text": prefix + ENGLISH_TOP, "callback_data": f"en:{ref}"}])
         if llm_configured() and _explainable(article["jurisdiction"]):
@@ -283,9 +348,24 @@ def on_search(text: str, codes: str | None = None) -> Outgoing:
     return _search(text, codes)
 
 
+def _eu_hint(held: list[str]) -> str:
+    """'/in de' leaves EU law out, which applies there: say so rather than let it pass unseen."""
+    members = [found for found in map(jurisdictions.get, held) if found is not None and found.eu_member]
+    if not members or "EU" in held:
+        return ""
+    listed = ",".join([*(code.lower() for code in held), "eu"])
+    return f"EU law such as the GDPR also applies in {members[0].name}. To include it, send /in {listed} and your question."
+
+
 def _search(text: str, codes: str | None = None) -> Outgoing:
     scope = search_scope(text, codes)
     missing = not_held_text(scope.not_held)
+    if codes:
+        hint = _eu_hint(scope.held or [])
+        missing = "\n\n".join(part for part in (missing, hint) if part)
+    usage.count("search")
+    if scope.not_held:
+        usage.miss("country " + ",".join(item.code for item in scope.not_held), text)
     if scope.held == []:
         # Only countries not held yet: say so, free, no button.
         return Outgoing(missing)
@@ -303,7 +383,9 @@ def _search(text: str, codes: str | None = None) -> Outgoing:
     # Fails closed: no key, Jev down, timed out or over the daily cap (None) is treated like
     # nothing held. Nothing is priced unless Jev has read the article against the question.
     if not found:
+        usage.miss("unavailable" if found is None else "nothing", text)
         return Outgoing(f"{missing}\n\n{_NOTHING_HELD}" if missing else _NOTHING_HELD)
+    usage.count("preview")
     lines = ([escape(missing), ""] if missing else []) + [escape(_PREVIEW), "", _preview_lines(found), "", escape(FOOTER)]
     return Outgoing("\n".join(lines), _unlock_keyboard(found), html=True)
 
@@ -383,7 +465,7 @@ def _articles_numbered(article: str, held: list[str] | None) -> list[Named]:
 
 def on_trip(text: str) -> Outgoing:
     """A /trip command or a plain message routed as a trip."""
-    return _trip(text)
+    return _trip(text) if trip_enabled() else Outgoing(TRIP_OFF)
 
 
 def _trip(text: str) -> Outgoing:

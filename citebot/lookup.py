@@ -70,18 +70,38 @@ def _parse_number(code: str, text: str) -> tuple[str, str] | None:
 def _parse_alias(code: str, text: str) -> tuple[str, str] | None:
     """Names only (UK: 'DPA 2018 s 19', 'FSMA 2000 19', 'UK GDPR 5', 'MLR 27'): the act must be one the
     registry lists. The longest name wins, so the year in 'FSMA 2000 19' belongs to the name."""
-    words = text.split()
+    words = text.replace("§", " ").split()  # German citations: 'ZAG § 17'
+    found = jurisdictions.get(code)
+    decimal = found is not None and found.decimal_numbers
+    superscript = found is not None and found.superscript_numbers
     for length in range(min(4, len(words) - 1), 0, -1):
         native = _named(code, " ".join(words[:length]))
-        rest = _ARTICLE_REST.match(" ".join(words[length:]))
+        pattern = _SUPERSCRIPT_REST if superscript else _DECIMAL_REST if decimal else _ARTICLE_REST
+        rest = pattern.match(" ".join(words[length:]))
         if native and rest:
-            return native, rest.group("article").lower().lstrip("0") or "0"
+            article = rest.group("article").lower().replace(".", "d")
+            if superscript and (index := rest.group("raised") or rest.group("index")):
+                article += "s" + index.translate(_PLAIN_DIGITS)
+            return native, article.lstrip("0") or "0"
     return None
 
 
 _ARTICLE_REST = re.compile(
     r"^(?:(?:art(?:icle)?|s(?:ec(?:tion)?)?|reg(?:ulation)?)\.?\s*)?(?P<article>\d+[a-z]*)"
     r"(?:\s+(?:para(?:graph)?\.?\s*)?\d+)?$", re.IGNORECASE)
+
+
+# Canada: '9.6', '4.01', or the stored key '9d6'; a subsection in brackets is dropped.
+_DECIMAL_REST = re.compile(
+    r"^(?:(?:s(?:ec(?:tion)?)?|reg(?:ulation)?)\.?\s*)?(?P<article>\d+(?:[.d]\d+)*)(?:\s*\(\d+\))?$", re.IGNORECASE)
+
+
+# Estonia: '63¹', '63^1', '63-1' or the stored key '63s1' is the inserted section, never 631. A
+# subsection ('(2)', 'lg 2') and a point ('p 3') are dropped.
+_SUPERSCRIPT_REST = re.compile(
+    r"^(?:(?:s(?:ec(?:tion)?)?|par(?:agraph)?)\.?\s*)?(?P<article>\d+)(?:(?P<raised>[⁰¹²³⁴⁵⁶⁷⁸⁹]+)|[\^s-](?P<index>\d+))?"
+    r"(?:\s*\(\d+\)|\s+(?:lg\.?\s*)?\d+)?(?:\s+p\.?\s*\d+)?\.?$", re.IGNORECASE)
+_PLAIN_DIGITS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 
 
 _USC = re.compile(r"^(?P<title>\d{1,2})\s*u\.?\s*s\.?\s*c\.?\s*(?:§+\s*|sec(?:tion)?\.?\s*)?(?P<article>\d+[a-z]*(?:-\d+)?)(?:[^\w-].*)?$", re.IGNORECASE)
@@ -111,6 +131,17 @@ _PARSERS = {"celex": _parse_celex, "sr": _parse_sr, "law_number": _parse_number,
 
 
 def cite(text: str) -> Named | None:
+    """The held article a typed citation names, or a button's '<native id> <stored key>'."""
+    return _cite_typed(text) or _cite_stored(text)
+
+
+def _cite_stored(text: str) -> Named | None:
+    native, _, article = text.rpartition(" ")
+    listed = jurisdictions.instrument(native) if native else None
+    return _fetch(listed.jurisdiction, native, article) if listed is not None else None
+
+
+def _cite_typed(text: str) -> Named | None:
     """The held article a typed citation names. Jurisdictions are tried in their registry
     cite_priority; the first that recognises the name answers, even with a miss, so a name
     is never re-read as another jurisdiction's (AMLA 5 is the EU regulation or nothing)."""

@@ -31,13 +31,15 @@ class ApiTest(unittest.TestCase):
         self._saved = {name: os.environ.get(name) for name in (
             "CITE_PACK", "BILLING_DB", "ORDERS_DB", "X402_MODE", "X402_SETTLE",
             "X402_FACILITATOR_URL", "PAY_USDC_ADDRESS", "PAY_BASE_RPC",
-            "FREE_TIER_CALLS", "RATE_LIMIT_PER_MINUTE", "PRICE_CITE_USD", "TYPESAFE_API_KEY",
+            "FREE_TIER_CALLS", "RATE_LIMIT_PER_MINUTE", "PRICE_CITE_USD", "TYPESAFE_API_KEY", "X402_ALLOW_UNSETTLED",
+            "SELF_SERVE_FREE_CALLS", "SELF_SERVE_KEYS_PER_DAY", "SELF_SERVE_COSTLY_PER_KEY_DAY", "SELF_SERVE_COSTLY_PER_DAY",
         )}
         os.environ.pop("TYPESAFE_API_KEY", None)
         os.environ["CITE_PACK"] = str(self.root / "pack.db")
         os.environ["BILLING_DB"] = str(self.root / "billing.db")
         os.environ["ORDERS_DB"] = str(self.root / "orders.db")
         os.environ["X402_MODE"] = "demo"
+        os.environ["X402_ALLOW_UNSETTLED"] = "1"  # the tests below exercise the unsettled test path
         os.environ["PAY_USDC_ADDRESS"] = OUR
         os.environ["FREE_TIER_CALLS"] = "1"
         os.environ["RATE_LIMIT_PER_MINUTE"] = "30"
@@ -135,6 +137,42 @@ class ApiTest(unittest.TestCase):
         )
         self.assertEqual(again.status_code, 402)
         self.assertIn("already been used", again.json()["detail"])
+
+    def test_payments_are_closed_until_mainnet_settles(self) -> None:
+        """Testnet only format-checks a header and a Sepolia receipt, so neither may buy calls or credit."""
+        os.environ.pop("X402_ALLOW_UNSETTLED")
+        os.environ["X402_MODE"] = "testnet"
+        self.client.post("/v1/cite", json={"instrument": "GDPR", "article": "17"}, headers=self.headers)  # the free call
+        made_up = self.client.post(
+            "/v1/cite", json={"instrument": "FADP", "article": "6"},
+            headers={**self.headers, "PAYMENT-SIGNATURE": _signature(10_000, "cd")},
+        )
+        self.assertEqual(made_up.status_code, 403, made_up.text)
+        self.assertIn("not open yet", made_up.json()["detail"])
+        self.assertIsNone(made_up.headers.get("PAYMENT-REQUIRED"))
+        topup = self.client.post("/v1/credits/topup", json={"asset": "USDC", "tx_hash": "0x" + "1" * 64}, headers=self.headers)
+        self.assertEqual(topup.status_code, 403)
+        self.assertIn("Do not send funds", topup.json()["detail"])
+
+    def test_free_keys_have_a_daily_allowance_on_costly_routes(self) -> None:
+        from citebot.billing import create_self_serve_key
+        from citebot.test_relevance import fake_find
+
+        os.environ["SELF_SERVE_COSTLY_PER_KEY_DAY"] = "2"
+        patcher = mock.patch("citebot.relevance.find", side_effect=fake_find({"erasure": ["GDPR 17"]}))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        _key, token = create_self_serve_key("agent", free_calls=5, daily_cap=3)
+        headers = {"Authorization": f"Bearer {token}"}
+        for _ in range(2):
+            self.assertEqual(self.client.get("/v1/search", params={"q": "erasure"}, headers=headers).status_code, 200)
+        limited = self.client.get("/v1/search", params={"q": "erasure"}, headers=headers)
+        self.assertEqual(limited.status_code, 429)
+        self.assertIn("allowance", limited.json()["detail"])
+        # A cite is local and not limited; an operator key is not limited either.
+        self.assertEqual(self.client.get("/v1/cite", params={"instrument": "GDPR", "article": "17"}, headers=headers).status_code, 200)
+        for _ in range(3):
+            self.assertEqual(self.client.get("/v1/search", params={"q": "erasure"}, headers=self.headers).status_code, 200)
 
     def test_search_compare_and_document_match(self) -> None:
         from citebot.test_relevance import fake_find

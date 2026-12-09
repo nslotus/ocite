@@ -41,11 +41,13 @@ class UxTest(unittest.TestCase):
     def _methods(self) -> list[str]:
         return [method for method, _ in self.sent]
 
+    @mock.patch.dict("os.environ", {"TRIP_ENABLED": "1"})  # /trip is off unless this is set
     def test_help_lists_the_commands_and_the_price(self) -> None:
         text = self._say("/help")[-1][1]["text"]
         for expected in ("/cite", "/trip", "/in", "75 Telegram Stars", "/paysupport", "/privacy"):
             self.assertIn(expected, text)
 
+    @mock.patch.dict("os.environ", {"TRIP_ENABLED": "1"})  # /trip is off unless this is set
     def test_empty_commands_show_how_to_use_them(self) -> None:
         self.assertIn("/cite GDPR 17", self._say("/cite")[-1][1]["text"])
         self.sent.clear()
@@ -53,6 +55,22 @@ class UxTest(unittest.TestCase):
         self.assertIn("/trip cheese", reply["text"])
         self.assertIn("ask:travel:0", reply["reply_markup"])
         self.assertNotIn("sendInvoice", self._methods())
+
+    def test_trip_is_off_by_default(self) -> None:
+        """No TRIP_ENABLED: no command, no topic button, no Jev routing, no invoice."""
+        self.assertNotIn("/trip", self._say("/help")[-1][1]["text"])
+        self.sent.clear()
+        reply = self._say("/trip cheese from CH to IT by road")[-1][1]
+        self.assertIn("switched off", reply["text"])
+        self.assertNotIn("sendInvoice", self._methods())
+        from citebot import ask
+
+        self.assertNotIn("travel", [topic["id"] for topic in ask.topics()])
+        self.assertEqual(ask.on_question("travel", 0).text, "That question is not in the menu.")
+        with mock.patch("citebot.ask.trip_probability") as routed, mock.patch("citebot.ask._search") as searched:
+            ask.on_free_text("taking my dog on the train to Germany")
+        routed.assert_not_called()
+        searched.assert_called_once()
 
     def test_unknown_command_and_unreadable_message_get_an_answer(self) -> None:
         self.assertIn("/help", self._say("/nonsense")[-1][1]["text"])

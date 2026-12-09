@@ -1,0 +1,193 @@
+{
+ "jurisdiction": "de",
+ "code": "DE",
+ "suffix_upper": false,
+ "name": "Germany",
+ "adjective": "German",
+ "law_noun": "German federal law",
+ "source_name": "gesetze-im-internet.de",
+ "licence": "de-urg5",
+ "languages": {
+  "de": "German"
+ },
+ "official_languages": [
+  "de"
+ ],
+ "language_note": "",
+ "article_label": "§ {n}",
+ "id_label": "{id}",
+ "official_title": {
+  "template": "{title}"
+ },
+ "lead": "This is German federal law: {label} of the {act}.",
+ "lead_fallback": "This is German federal law: {label} of the {act}.",
+ "body_style": "lines",
+ "heading_style": "as_printed",
+ "anchor_urls": false,
+ "equivalent_with": "",
+ "translations": {},
+ "explain": true,
+ "id_style": "alias",
+ "cite_priority": 9,
+ "eu_member": true,
+ "empty_text_is_repealed": true,
+ "search_stem": false,
+ "detect": {
+  "names": [
+   "germany"
+  ],
+  "codes": [
+   "DE"
+  ],
+  "regulators": [
+   "BAFIN"
+  ]
+ },
+ "note": "native_id is the gesetze-im-internet.de folder name. German text only.",
+ "instruments": [
+  {
+   "native_id": "gwg_2017",
+   "short_name": "GwG DE",
+   "aliases": [
+    "gwg de",
+    "de gwg",
+    "german aml act"
+   ],
+   "mode": "full",
+   "official_url": "https://www.gesetze-im-internet.de/gwg_2017/",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Geldwäschegesetz (GwG)",
+   "scope": "German Money Laundering Act: obliged entities including crypto-asset service providers, customer due diligence, suspicious transaction reports, transparency register",
+   "cite_id": "BGBl. I 2017 S. 1822",
+   "keywords": {
+    "laundering": [
+     "geldwäsche"
+    ],
+    "diligence": [
+     "sorgfaltspflichten"
+    ],
+    "beneficial": [
+     "wirtschaftlich berechtigten"
+    ],
+    "identification": [
+     "identifizierung"
+    ],
+    "suspicious": [
+     "verdacht",
+     "verdachtsmeldung"
+    ],
+    "crypto": [
+     "kryptowerte"
+    ]
+   }
+  },
+  {
+   "native_id": "kmag",
+   "short_name": "KMAG",
+   "aliases": [
+    "kmag",
+    "kryptomärkteaufsichtsgesetz"
+   ],
+   "mode": "full",
+   "official_url": "https://www.gesetze-im-internet.de/kmag/",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Kryptomärkteaufsichtsgesetz (KMAG)",
+   "scope": "German Crypto Markets Supervision Act implementing MiCAR: BaFin powers over crypto-asset issuers and service providers",
+   "cite_id": "BGBl. 2024 I Nr. 438",
+   "keywords": {
+    "crypto": [
+     "kryptowerte"
+    ],
+    "asset": [
+     "kryptowerte"
+    ],
+    "supervision": [
+     "aufsicht"
+    ],
+    "custody": [
+     "verwahrung"
+    ],
+    "issuer": [
+     "emittent"
+    ],
+    "penalty": [
+     "bußgeld"
+    ]
+   }
+  },
+  {
+   "native_id": "zag_2018",
+   "short_name": "ZAG",
+   "aliases": [
+    "zag",
+    "zag 2018",
+    "german payment services act",
+    "zahlungsdiensteaufsichtsgesetz"
+   ],
+   "mode": "full",
+   "official_url": "https://www.gesetze-im-internet.de/zag_2018/",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Zahlungsdiensteaufsichtsgesetz (ZAG)",
+   "scope": "German Payment Services Supervision Act: payment and e-money institutions, authorisation, safeguarding, strong customer authentication",
+   "cite_id": "BGBl. I 2017 S. 2446",
+   "keywords": {
+    "payment": [
+     "zahlungsdienste",
+     "zahlung"
+    ],
+    "authorisation": [
+     "erlaubnis"
+    ],
+    "safeguarding": [
+     "sicherung"
+    ],
+    "electronic": [
+     "e-geld"
+    ],
+    "money": [
+     "e-geld"
+    ],
+    "authentication": [
+     "authentifizierung"
+    ]
+   }
+  },
+  {
+   "native_id": "bdsg_2018",
+   "short_name": "BDSG",
+   "aliases": [
+    "bdsg",
+    "german data protection act",
+    "bundesdatenschutzgesetz"
+   ],
+   "mode": "full",
+   "official_url": "https://www.gesetze-im-internet.de/bdsg_2018/",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Bundesdatenschutzgesetz (BDSG)",
+   "scope": "German Federal Data Protection Act supplementing the GDPR: employee data, data protection officers, supervisory authorities",
+   "cite_id": "BGBl. I 2017 S. 2097",
+   "keywords": {
+    "data": [
+     "daten",
+     "personenbezogene"
+    ],
+    "employee": [
+     "beschäftigte"
+    ],
+    "employment": [
+     "beschäftigungsverhältnis"
+    ],
+    "officer": [
+     "datenschutzbeauftragte"
+    ],
+    "processing": [
+     "verarbeitung"
+    ]
+   }
+  }
+ ]
+}

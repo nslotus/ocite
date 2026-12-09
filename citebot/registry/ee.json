@@ -1,0 +1,199 @@
+{
+ "jurisdiction": "ee",
+ "code": "EE",
+ "suffix_upper": false,
+ "name": "Estonia",
+ "adjective": "Estonian",
+ "law_noun": "Estonian law",
+ "source_name": "riigiteataja.ee",
+ "licence": "ee-rt",
+ "languages": {
+  "et": "Estonian"
+ },
+ "official_languages": [
+  "et"
+ ],
+ "language_note": "",
+ "article_label": "§ {n}",
+ "id_label": "{id}",
+ "official_title": {
+  "template": "{title}"
+ },
+ "lead": "This is Estonian law: {label} of the {act}.",
+ "lead_fallback": "This is Estonian law: {label} of the {act}.",
+ "body_style": "lines",
+ "heading_style": "as_printed",
+ "anchor_urls": false,
+ "equivalent_with": "",
+ "translations": {},
+ "explain": true,
+ "id_style": "alias",
+ "cite_priority": 12,
+ "eu_member": true,
+ "empty_text_is_repealed": true,
+ "search_stem": false,
+ "detect": {
+  "names": [
+   "estonia",
+   "estonian",
+   "eesti"
+  ],
+  "codes": [
+   "EE"
+  ],
+  "regulators": [
+   "Finantsinspektsioon"
+  ]
+ },
+ "note": "native_id is Riigi Teataja's consolidated-text group id. Estonian text only. XML is saved by hand; see ingest/ee_rt.py.",
+ "instruments": [
+  {
+   "native_id": "1040739",
+   "short_name": "RahaPTS",
+   "aliases": [
+    "rahapts",
+    "estonian aml act"
+   ],
+   "mode": "full",
+   "official_url": "https://www.riigiteataja.ee/akt/RahaPTS",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Rahapesu ja terrorismi rahastamise tõkestamise seadus (RahaPTS)",
+   "scope": "Estonian Money Laundering and Terrorist Financing Prevention Act: due diligence, beneficial owners, reporting to the FIU, virtual currency service providers, supervision",
+   "cite_id": "RahaPTS",
+   "keywords": {
+    "due diligence": [
+     "hoolsusmeet"
+    ],
+    "customer": [
+     "klient"
+    ],
+    "report": [
+     "teatamis"
+    ],
+    "beneficial": [
+     "kasusaaja"
+    ],
+    "politically": [
+     "riikliku taustaga"
+    ],
+    "records": [
+     "säilitamine"
+    ],
+    "suspicious": [
+     "kahtlus"
+    ],
+    "virtual": [
+     "virtuaalvääring"
+    ]
+   }
+  },
+  {
+   "native_id": "1059031",
+   "short_name": "KrüTS",
+   "aliases": [
+    "krüts",
+    "kruts",
+    "estonian crypto act"
+   ],
+   "mode": "full",
+   "official_url": "https://www.riigiteataja.ee/akt/Kr%C3%BCTS",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Krüptovaraturu seadus (KrüTS)",
+   "scope": "Estonian Crypto-Asset Market Act under MiCA: authorisation, supervision, crypto-asset service providers, sanctions",
+   "cite_id": "KrüTS",
+   "keywords": {
+    "crypto": [
+     "krüptovara"
+    ],
+    "authorisation": [
+     "tegevusl"
+    ],
+    "supervision": [
+     "järelevalve"
+    ],
+    "fine": [
+     "rahatrahv"
+    ],
+    "token": [
+     "token"
+    ]
+   }
+  },
+  {
+   "native_id": "340149",
+   "short_name": "MERAS",
+   "aliases": [
+    "meras",
+    "estonian payment institutions act"
+   ],
+   "mode": "full",
+   "official_url": "https://www.riigiteataja.ee/akt/MERAS",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Makseasutuste ja e-raha asutuste seadus (MERAS)",
+   "scope": "Estonian Payment Institutions and E-money Institutions Act: authorisation, capital, safeguarding of client funds, agents, supervision",
+   "cite_id": "MERAS",
+   "keywords": {
+    "payment": [
+     "makse"
+    ],
+    "electronic money": [
+     "e-raha"
+    ],
+    "authorisation": [
+     "tegevusl"
+    ],
+    "capital": [
+     "omavahend"
+    ],
+    "agent": [
+     "agent"
+    ],
+    "safeguard": [
+     "kaitsmine"
+    ]
+   }
+  },
+  {
+   "native_id": "1045568",
+   "short_name": "IKS",
+   "aliases": [
+    "iks",
+    "estonian data protection act"
+   ],
+   "mode": "full",
+   "official_url": "https://www.riigiteataja.ee/akt/IKS",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Isikuandmete kaitse seadus (IKS)",
+   "scope": "Estonian Personal Data Protection Act: the Data Protection Inspectorate, processing for journalism and research, children's consent, law enforcement processing",
+   "cite_id": "IKS",
+   "keywords": {
+    "data protection": [
+     "andmekaitse"
+    ],
+    "personal data": [
+     "isikuandme"
+    ],
+    "consent": [
+     "nõusolek"
+    ],
+    "child": [
+     "laps"
+    ],
+    "journalism": [
+     "ajakirjandus"
+    ],
+    "research": [
+     "teadus"
+    ],
+    "fine": [
+     "rahatrahv"
+    ]
+   }
+  }
+ ],
+ "superscript_numbers": true
+}

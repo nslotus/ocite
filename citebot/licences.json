@@ -114,6 +114,97 @@
       "terms_url": "https://www.govinfo.gov/about/policies#copyright",
       "terms_checked_on": "2026-12-06",
       "test": false
+    },
+    {
+      "id": "au-frl",
+      "name": "Federal Register of Legislation (legislation.gov.au), Creative Commons Attribution 4.0 International",
+      "attribution": "Federal Register of Legislation, https://www.legislation.gov.au",
+      "notice": "Based on content from the Federal Register of Legislation at {downloaded}. For the latest information on Australian Government law please go to https://www.legislation.gov.au. CC BY 4.0. Not the authorised version; layout adapted by Ocite",
+      "usage_note": "Read 2026-12-06: legislation.gov.au terms of use license the content CC BY 4.0, which permits commercial reuse with the attribution wording above. Held: the Acts listed in the registry, from the latest EPUB compilation.",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_ok": 1,
+      "raw_resale_ok": 1,
+      "terms_url": "https://www.legislation.gov.au/terms-of-use",
+      "terms_checked_on": "2026-12-06",
+      "test": false
+    },
+    {
+      "id": "ogl-ca",
+      "name": "Open Government Licence - Canada, version 2.0",
+      "attribution": "Contains information licensed under the Open Government Licence – Canada",
+      "notice": "Contains information licensed under the Open Government Licence – Canada. Source: Justice Canada (laws-lois.justice.gc.ca). Not an official version; layout adapted by Ocite",
+      "usage_note": "Read 2026-12-08: the justicecanada/laws-lois-xml repository is licensed under the Open Government Licence - Canada, which permits commercial use with attribution and grants no right to suggest official status or endorsement. Held: sections of the instruments listed in the registry.",
+      "url": "https://open.canada.ca/en/open-government-licence-canada",
+      "commercial_ok": 1,
+      "raw_resale_ok": 1,
+      "terms_url": "https://open.canada.ca/en/open-government-licence-canada",
+      "terms_checked_on": "2026-12-08",
+      "test": false
+    },
+    {
+      "id": "li-urg5",
+      "name": "Liechtenstein official law texts: not protected by copyright (Urheberrechtsgesetz Art. 5)",
+      "attribution": "Source: gesetze.li, Rechtsdienst der Regierung, Liechtenstein",
+      "notice": "Source: gesetze.li (Rechtsdienst der Regierung). Consolidated text for information only, with no legal effect; the signed Landesgesetzblatt is authentic. Layout adapted by Ocite",
+      "usage_note": "Read 2026-12-08: URG (LR 231.1) Art. 5(1)(a) excludes laws and ordinances from copyright, and Art. 5(2) official collections of them. gesetze.li states no reuse terms; its notice says consolidated texts are for information only and without legal effect. Held: the articles of the laws listed in the registry.",
+      "url": "https://www.gesetze.li/konso/1999160000",
+      "commercial_ok": 1,
+      "raw_resale_ok": 1,
+      "terms_url": "https://www.gesetze.li/konso/1999160000",
+      "terms_checked_on": "2026-12-08",
+      "test": false
+    },
+    {
+      "id": "de-urg5",
+      "name": "German federal statutes: not protected by copyright (§ 5(1) UrhG)",
+      "attribution": "Source: gesetze-im-internet.de (Bundesministerium der Justiz / Bundesamt für Justiz)",
+      "notice": "Source: gesetze-im-internet.de. Consolidated text, not the official version; the Bundesgesetzblatt is authoritative. Layout adapted by Ocite",
+      "usage_note": "Read 2026-12-08: § 5(1) UrhG excludes statutes and ordinances from copyright; gesetze-im-internet.de offers XML for automated processing (hinweise.html, section 6) and its robots.txt disallows nothing. No reuse licence is stated. Held: the sections of the laws listed in the registry.",
+      "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+      "commercial_ok": 1,
+      "raw_resale_ok": 1,
+      "terms_url": "https://www.gesetze-im-internet.de/hinweise.html",
+      "terms_checked_on": "2026-12-08",
+      "test": false
+    },
+    {
+      "id": "at-ris-ccby",
+      "name": "RIS data, Creative Commons Attribution 4.0 International",
+      "attribution": "Source: RIS (Rechtsinformationssystem des Bundes), Bundeskanzleramt, CC BY 4.0",
+      "notice": "Source: RIS, Bundeskanzleramt Österreich, CC BY 4.0. Consolidated text, not the authentic version; the Bundesgesetzblatt is authentic. Reformatted by Ocite",
+      "usage_note": "Read 2026-12-08: RIS OGD page and FAQ state CC BY 4.0, no registration, and no guarantee of accuracy. Automated queries are restricted, so the PDFs were downloaded by hand as the FAQ recommends for a few laws; the converter never contacts RIS.",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_ok": 1,
+      "raw_resale_ok": 1,
+      "terms_url": "https://www.ris.bka.gv.at/UI/Ogd.aspx",
+      "terms_checked_on": "2026-12-08",
+      "test": false
+    },
+    {
+      "id": "nl-bwb-cc0",
+      "name": "Basiswettenbestand, Creative Commons Zero 1.0",
+      "attribution": "Source: wetten.overheid.nl (Basiswettenbestand, KOOP), CC0 1.0",
+      "notice": "Source: wetten.overheid.nl, CC0 1.0. Consolidated text, not the official publication; the Staatsblad is. Layout adapted by Ocite",
+      "usage_note": "Read 2026-12-08: data.overheid.nl lists the Basis Wetten Bestand as CC-0 (1.0), and wetten.overheid.nl says only the official gazettes have official status. Its robots rules block automated agents, so the XML was downloaded by hand; the converter never contacts it.",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "commercial_ok": 1,
+      "raw_resale_ok": 1,
+      "terms_url": "https://data.overheid.nl/dataset/basis-wetten-bestand",
+      "terms_checked_on": "2026-12-08",
+      "test": false
+    },
+    {
+     "id": "ee-rt",
+     "name": "Riigi Teataja, legislation outside copyright (Estonia)",
+     "attribution": "Source: riigiteataja.ee (Riigi Teataja)",
+     "notice": "Source: riigiteataja.ee. Estonian legislation is not protected by copyright. Layout adapted by Ocite",
+     "usage_note": "Read 2026-12-08: Copyright Act § 5(3) excludes legislation from copyright; Riigi Teataja Act § 3 makes consolidated texts official and § 7 gives free access. Files were downloaded by hand; the converter never contacts the site.",
+     "url": "https://www.riigiteataja.ee/en/eli/520032025012/consolide",
+     "commercial_ok": 1,
+     "raw_resale_ok": 1,
+     "terms_url": "https://www.riigiteataja.ee/en/eli/502012019004/consolide",
+     "terms_checked_on": "2026-12-08",
+     "test": false
     }
   ]
 }

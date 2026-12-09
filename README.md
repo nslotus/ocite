@@ -1,6 +1,6 @@
 # Ocite
 
-Names a held EU, Swiss, UK or US article. The reply names the article, the date stored on the text, and the source. It is not a compliance opinion, and it does not say that a document complies or that a trip is allowed. A Swiss article is not presented as the equivalent of an EU article.
+Names a held EU, Swiss, UK, US, Australian, Canadian, Liechtenstein, German, Austrian, Dutch or Estonian article. The reply names the article, the date stored on the text, and the source. It is not a compliance opinion, and it does not say that a document complies or that a trip is allowed. A Swiss article is not presented as the equivalent of an EU article.
 
 <!-- mcp-name: io.github.nslotus/on-file -->
 
@@ -49,7 +49,9 @@ Other citations that work the same way: `GDPR 17`, `MiCA 59`, `FADP 25`, `26 USC
 ## For agents
 
 - Machine-readable guide: `/llms.txt`. What is held: `GET /v1/instruments` (free, no key). Tools over MCP: `cite`, `search`, `match_document`, `compare`.
-- Get a key: `POST /v1/keys` (when the operator has opened self-serve keys), then top up with USDC on Base, TON or USDT at `POST /v1/credits/topup`. A new self-serve key holds no balance and no free calls unless the operator sets `SELF_SERVE_FREE_CALLS`. The operator opens issuing with `SELF_SERVE_KEYS_PER_DAY` (a daily cap; 0 or unset is closed). No key is issued while `X402_MODE=demo`.
+- Get a key: `POST /v1/keys` (when the operator has opened self-serve keys). A self-serve key holds no balance and only the free calls the operator sets with `SELF_SERVE_FREE_CALLS`. The operator opens issuing with `SELF_SERVE_KEYS_PER_DAY` (a daily cap on new keys; 0 or unset is closed). No key is issued while `X402_MODE=demo`.
+- **Paid calls are closed** until `X402_MODE=mainnet` with a settling facilitator (`X402_SETTLE=1`, `X402_FACILITATOR_URL`). Until then a payment header and `POST /v1/credits/topup` are refused, and a key whose free calls are used up gets a 403. Testnet mode only format-checks a header, so it is never accepted by default; `X402_ALLOW_UNSETTLED=1` re-opens that path for local tests and must not be set on a server.
+- Free keys have a daily allowance on the routes that can cost a model call (search, document match): `SELF_SERVE_COSTLY_PER_KEY_DAY` (default 25) per key and `SELF_SERVE_COSTLY_PER_DAY` (default 250) for all free keys together.
 - Use the hosted service from any MCP client without a local pack: set `CITE_REMOTE_URL` to the hosted `/mcp` address and `CITE_API_KEY` to your key, then run `python -m citebot mcp` (or `uvx citebot mcp` once the package is published). Messages are forwarded to the hosted server, which checks the key, the balance and the pack. The package does not ship the law pack.
 
 ## Quickstart
@@ -113,7 +115,7 @@ Other routes: `GET /v1/search?q=` (free preview), `POST /v1/match` (multipart fi
 
 ### Telegram questions
 
-Any message that is not a command or a file searches the pack and shows the top three previews with an unlock button for each full text. `/start` adds topic buttons. The questions live in `citebot/topics.json`. After a paid article, the chat offers "Same topic elsewhere" (the jurisdictions with articles filed under the same concept, verified matches first), related articles, and a watch. "Explain simply" appears only when an LLM provider is configured. An opened article can be watched: at the start of each polling run the bot compares watched articles with the pack it serves and messages the watcher once when the text changed (`/watching` lists and stops watches; webhook mode does not run this check). A person's first single article is free (`FREE_UNLOCKS=0` turns that off). Previews of up to three EU, Swiss, UK or US articles quote the opening words (at most 80 characters and never more than a third of the article), with the licence notice.
+Any message that is not a command or a file searches the pack and shows the top three previews with an unlock button for each full text. `/start` adds topic buttons. The questions live in `citebot/topics.json`. After a paid article, the chat offers "Same topic elsewhere" (the jurisdictions with articles filed under the same concept, verified matches first), related articles, and a watch. "Explain simply" appears only when an LLM provider is configured. An opened article can be watched: at the start of each polling run the bot compares watched articles with the pack it serves and messages the watcher once when the text changed (`/watching` lists and stops watches; webhook mode does not run this check). A person's first single article is free (`FREE_UNLOCKS=0` turns that off). Previews of up to three EU, Swiss, UK, US, Australian, Canadian, Liechtenstein, German, Austrian, Dutch or Estonian articles quote the opening words (at most 80 characters and never more than a third of the article), with the licence notice.
 
 `/in ch,tr <question>` searches those countries only. A question that names a country searches only that country, by name ("in Singapore", "Swiss"), code (UK, CH) or regulator (FCA, FINMA). Codes and regulators count only in capitals. A country that is not held yet gets "… law is not held yet." It is free, with no button and no invoice. The API's `/v1/search` takes `jurisdictions=uk,sg` and MCP `search` takes `"jurisdictions": ["ch"]`. Both list `not_held_yet`. `citebot/countries.json` names the countries a question can name before they are held.
 
@@ -161,7 +163,7 @@ Tools: `cite`, `search`, `match_document`, `compare`. A miss is a normal tool re
 
 The same tools are posted as one JSON-RPC body to `POST /mcp` with the API key header.
 
-`server.json` is the Official MCP Registry manifest (schema `2025-12-11`, name `io.github.nslotus/on-file`). Before publishing, put the package on PyPI so the registry can see `mcp-name: io.github.nslotus/on-file` in this readme, and replace `https://onfile.example.com/mcp` with the hosted URL.
+`server.json` is the Official MCP Registry manifest (schema `2025-12-11`, name `io.github.nslotus/on-file`). The package is on PyPI with `mcp-name: io.github.nslotus/on-file` in its readme. The manifest names the public repository and the hosted endpoint `https://ocite.blockchainlugano.ch/mcp`; the package forwards every call there (`CITE_REMOTE_URL`) because it holds no law text. Publishing to the registry needs the maintainer's GitHub sign-in.
 
 ### Telegram
 

@@ -28,7 +28,7 @@ def register(cls: type[Converter]) -> type[Converter]:
 
 def converters() -> dict[str, type[Converter]]:
     # Importing the modules registers their converters.
-    from citebot.ingest import eu_cellar, eu_lcg, fedlex, fedlex_txt, sample, sg_sso, tr_lcg, uk_legislation, us_gov  # noqa: F401
+    from citebot.ingest import at_ris, au_frl, ca_justice, de_gii, ee_rt, li_gesetze, nl_bwb, eu_cellar, eu_lcg, fedlex, fedlex_txt, sample, sg_sso, tr_lcg, uk_legislation, us_gov  # noqa: F401
 
     return dict(sorted(CONVERTERS.items()))
 

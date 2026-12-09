@@ -522,6 +522,7 @@ class SalesTest(_Fixture):
             "/v1/trip", "/v1/compare", "/telegram/{secret}", "/mcp",
             # Reviewed: metadata only (no article text) or a key with no balance.
             "/v1/instruments", "/llms.txt", "/v1/keys",
+            "/v1/citations",  # one article's links: names, headings, source URLs and notices
         })
         self.assertFalse(any(word in path for path in routes for word in ("export", "dump", "bulk", "download")))
         self.assertEqual(sorted(tool["name"] for tool in TOOLS), ["cite", "compare", "match_document", "search"])

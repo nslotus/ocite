@@ -1,0 +1,187 @@
+{
+ "jurisdiction": "li",
+ "code": "LI",
+ "suffix_upper": false,
+ "name": "Liechtenstein",
+ "adjective": "Liechtenstein",
+ "law_noun": "Liechtenstein law",
+ "source_name": "gesetze.li",
+ "licence": "li-urg5",
+ "languages": {
+  "de": "German"
+ },
+ "official_languages": [
+  "de"
+ ],
+ "language_note": "",
+ "article_label": "Art. {n}",
+ "id_label": "{id}",
+ "official_title": {
+  "template": "{title}"
+ },
+ "lead": "This is Liechtenstein law: {label} of the {act}.",
+ "lead_fallback": "This is Liechtenstein law: {label} of the {act}.",
+ "body_style": "lines",
+ "heading_style": "as_printed",
+ "anchor_urls": false,
+ "equivalent_with": "",
+ "translations": {},
+ "explain": true,
+ "id_style": "alias",
+ "cite_priority": 8,
+ "empty_text_is_repealed": true,
+ "search_stem": false,
+ "detect": {
+  "names": [
+   "liechtenstein"
+  ],
+  "codes": [
+   "LI"
+  ],
+  "regulators": [
+   "FMA Liechtenstein"
+  ]
+ },
+ "note": "native_id is the gesetze.li consolidation number (LGBl year, number, 000). German text only.",
+ "instruments": [
+  {
+   "native_id": "2019301000",
+   "short_name": "TVTG",
+   "aliases": [
+    "tvtg",
+    "token act",
+    "blockchain act",
+    "token- und vt-dienstleister-gesetz"
+   ],
+   "mode": "full",
+   "official_url": "https://www.gesetze.li/konso/2019301000",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Token- und VT-Dienstleister-Gesetz (TVTG)",
+   "scope": "Liechtenstein Token and TT Service Provider Act: tokens, token issuance, custody, registration of service providers",
+   "cite_id": "LR 950.6",
+   "keywords": {
+    "token": [
+     "token"
+    ],
+    "custody": [
+     "verwahrung",
+     "verwahrer"
+    ],
+    "custodian": [
+     "verwahrer"
+    ],
+    "issuance": [
+     "emission",
+     "emittent"
+    ],
+    "issuer": [
+     "emittent"
+    ],
+    "registration": [
+     "registrierung"
+    ]
+   }
+  },
+  {
+   "native_id": "2009047000",
+   "short_name": "SPG",
+   "aliases": [
+    "spg",
+    "due diligence act",
+    "sorgfaltspflichtgesetz"
+   ],
+   "mode": "full",
+   "official_url": "https://www.gesetze.li/konso/2009047000",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Sorgfaltspflichtgesetz (SPG)",
+   "scope": "Liechtenstein Due Diligence Act: anti-money laundering, customer identification, beneficial owners, reporting",
+   "cite_id": "LR 952.1",
+   "keywords": {
+    "laundering": [
+     "geldwäscherei"
+    ],
+    "diligence": [
+     "sorgfaltspflichten",
+     "sorgfalt"
+    ],
+    "beneficial": [
+     "wirtschaftlich berechtigten"
+    ],
+    "identification": [
+     "identifizierung",
+     "feststellung"
+    ],
+    "suspicious": [
+     "verdacht"
+    ]
+   }
+  },
+  {
+   "native_id": "2018272000",
+   "short_name": "DSG LI",
+   "aliases": [
+    "dsg li",
+    "li dsg",
+    "datenschutzgesetz liechtenstein"
+   ],
+   "mode": "full",
+   "official_url": "https://www.gesetze.li/konso/2018272000",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Datenschutzgesetz (DSG)",
+   "scope": "Liechtenstein Data Protection Act supplementing the GDPR",
+   "cite_id": "LR 235.1",
+   "keywords": {
+    "data": [
+     "daten",
+     "personenbezogene"
+    ],
+    "erasure": [
+     "löschung"
+    ],
+    "access": [
+     "auskunft"
+    ],
+    "processing": [
+     "verarbeitung"
+    ]
+   }
+  },
+  {
+   "native_id": "2019213000",
+   "short_name": "ZDG",
+   "aliases": [
+    "zdg",
+    "payment services act li",
+    "zahlungsdienstegesetz"
+   ],
+   "mode": "full",
+   "official_url": "https://www.gesetze.li/konso/2019213000",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Zahlungsdienstegesetz (ZDG)",
+   "scope": "Liechtenstein Payment Services Act: payment institutions, authorisation, safeguarding, strong customer authentication",
+   "cite_id": "LR 950.1",
+   "keywords": {
+    "payment": [
+     "zahlung",
+     "zahlungsdienst"
+    ],
+    "authentication": [
+     "authentifizierung"
+    ],
+    "safeguarding": [
+     "sicherung"
+    ],
+    "authorisation": [
+     "bewilligung"
+    ],
+    "unauthorised": [
+     "nicht autorisiert"
+    ]
+   }
+  }
+ ]
+}

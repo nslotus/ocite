@@ -4,7 +4,7 @@ Written 2026-12-06 from what the repo does today. Items marked **check** are cla
 
 ## What Ocite is, in one line for an agent
 
-Given a citation or a plain question, Ocite names the held EU, Swiss, UK or US article, with the text, its version date, the official source link and the licence notice. It is a citation lookup, not legal advice, and a miss is free. That sentence (and its disclaimer) is the product: agents researching law want a source they can quote and verify.
+Given a citation or a plain question, Ocite names the held EU, Swiss, UK, US, Australian, Canadian, Liechtenstein, German, Austrian, Dutch or Estonian article, with the text, its version date, the official source link and the licence notice. It is a citation lookup, not legal advice, and a miss is free. That sentence (and its disclaimer) is the product: agents researching law want a source they can quote and verify.
 
 ## Who uses it, and for what
 

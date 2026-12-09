@@ -86,6 +86,7 @@ class AskTest(unittest.TestCase):
                 os.environ[name] = value
         self.tmp.cleanup()
 
+    @mock.patch.dict("os.environ", {"TRIP_ENABLED": "1"})  # /trip is off unless this is set
     def test_topics_and_start_buttons(self) -> None:
         found = topics()
         self.assertEqual(
@@ -105,6 +106,7 @@ class AskTest(unittest.TestCase):
         self.assertLessEqual(len(question["callback_data"].encode()), 64)
         self.assertEqual(next(item for item in found if item["id"] == "travel")["questions"][0]["kind"], "trip")
 
+    @mock.patch.dict("os.environ", {"TRIP_ENABLED": "1"})  # /trip is off unless this is set
     def test_plain_trip_message_goes_to_the_travel_register_when_jev_is_sure(self) -> None:
         with mock.patch("citebot.ask.trip_probability", return_value=0.95), mock.patch(
             "citebot.ask._trip", return_value=Outgoing("trip")

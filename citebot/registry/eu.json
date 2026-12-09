@@ -323,6 +323,32 @@
    "required": true,
    "max_age_days": 400,
    "scope": "EU AI Act: artificial intelligence systems, high-risk AI, providers and deployers"
+  },
+  {
+   "native_id": "32013R0575",
+   "short_name": "CRR",
+   "aliases": [
+    "crr",
+    "capital requirements regulation"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "CRR, EU Capital Requirements Regulation: own funds, capital requirements for credit, market and operational risk, large exposures, liquidity, leverage, crypto-asset exposures of institutions"
+  },
+  {
+   "native_id": "32012R0260",
+   "short_name": "SEPA Regulation",
+   "aliases": [
+    "sepa",
+    "sepa regulation"
+   ],
+   "mode": "full",
+   "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02012R0260",
+   "required": true,
+   "max_age_days": 400,
+   "scope": "SEPA Regulation: technical and business requirements for euro credit transfers and direct debits, reachability, IBAN, instant credit transfers and verification of payee"
   }
  ]
 }

@@ -50,7 +50,8 @@ class Scope:
 def search_scope(question: str, codes=None) -> Scope:
     """An explicit list (Telegram /in uk,sg; the API's and MCP's jurisdictions) wins; otherwise
     the countries the question names ("in Singapore", "UK", "FCA"). Unknown codes count as not
-    held yet."""
+    held yet. A question naming an EU member state searches EU law too, which applies there; an
+    explicit list is taken as written."""
     from citebot import jurisdictions
 
     if codes:
@@ -69,7 +70,11 @@ def search_scope(question: str, codes=None) -> Scope:
     # the pack, or a licence that is not sold outside demo mode).
     offered = offered_jurisdictions()
     held = [c for c in countries if c.held and c.code in offered]
-    return Scope(held=[c.code for c in held], not_held=[c for c in countries if c not in held])
+    searched = [c.code for c in held]
+    if not codes and "EU" in offered and "EU" not in searched and any(
+            getattr(jurisdictions.get(code), "eu_member", False) for code in searched):
+        searched.append("EU")
+    return Scope(held=searched, not_held=[c for c in countries if c not in held])
 
 
 def offered_jurisdictions() -> set[str]:

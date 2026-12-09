@@ -8,22 +8,23 @@ OCite_bot
 
 About (max 120 characters)
 
-Names the EU, Swiss, UK or US article that answers your question, with date and source. First article free. Then Stars.
+Names the article of EU, Swiss, UK, US and other law, with date and source. First one free.
 
 Description (max 512 characters)
 
-Ask in ordinary words or send a document. The reply names up to three held EU, Swiss, UK and US articles, with the date on the text and a free preview of the opening words. Your first single article is free; after that the full text is paid in Telegram Stars. It does not say a document complies or a trip is allowed. A Swiss article is not called an EU equivalent. /trip returns the travel-register entry; silence means unchecked, not allowed.
+Ask in ordinary words or send a document. The reply names up to three held EU, Swiss, UK, US, Australian, Canadian, Liechtenstein, German, Austrian, Dutch and Estonian articles, with the date on the text and a free preview of the opening words. Your first single article is free; after that the full text is paid in Telegram Stars. It does not say a document complies. A Swiss article is not called an EU equivalent.
 
 Commands (paste into BotFather /setcommands)
 
 start - Start and browse topics
 help - What you can send
 cite - Name one article if it is held
+cites - Who cites an EU article
 in - Search some countries only
-trip - Name one trip in the register
 watching - Articles you watch
 paysupport - Payment problem or refund
 privacy - What is stored
+terms - Terms of use
 
 First message after /start
 
@@ -35,9 +36,9 @@ The bot takes Telegram Stars only (Bot Developer Terms 6.2: digital goods in a b
 
 What the operator still has to do
 
-1. In BotFather: set the about text, the description and the eight command lines above (/setabouttext, /setdescription, /setcommands).
+1. In BotFather: set the about text, the description and the nine command lines above (/setabouttext, /setdescription, /setcommands).
 2. The host .env needs TELEGRAM_BOT_TOKEN and TYPESAFE_API_KEY (the bot polls from cron, see DEPLOY.md). PRICE_STARS is optional. Set PAY_DEMO=1 only for a private demo, then turn it off.
 3. A pack that passed --strict is on the host (data/pack.db, copied 2026-12-03). Copy a new one after an update.
 4. The travel register is on the host (travel/, with TRAVEL_DB and TRAVEL_SRC set in .env). Copy it again when the register changes.
-5. Do not list the bot publicly until a document reply and a /trip reply have both been paid in Stars and delivered once on that host, and one refund has been tested with python -m citebot refund <order id>.
+5. /trip is switched off (set TRIP_ENABLED=1 in .env to turn it on, and put the trip line back in the command list and description). Do not list the bot publicly until a document reply has been paid in Stars and delivered once on that host, and one refund has been tested with python -m citebot refund <order id>.
 6. The PC is the workshop. Buyers cannot reach it.

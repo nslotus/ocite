@@ -1,0 +1,108 @@
+{
+ "jurisdiction": "ca",
+ "code": "CA",
+ "suffix_upper": false,
+ "name": "Canada",
+ "adjective": "Canadian",
+ "law_noun": "Canadian federal law",
+ "source_name": "laws-lois.justice.gc.ca",
+ "licence": "ogl-ca",
+ "languages": {
+  "en": "English"
+ },
+ "official_languages": [
+  "en"
+ ],
+ "language_note": "",
+ "article_label": "Section {n}",
+ "id_label": "{id}",
+ "official_title": {
+  "template": "{title}"
+ },
+ "lead": "This is Canadian federal law: {label} of the {act}.",
+ "lead_fallback": "This is Canadian federal law: {label} of the {act}.",
+ "body_style": "lines",
+ "heading_style": "as_printed",
+ "anchor_urls": false,
+ "equivalent_with": "",
+ "translations": {},
+ "explain": true,
+ "id_style": "alias",
+ "cite_priority": 7,
+ "empty_text_is_repealed": false,
+ "search_stem": false,
+ "detect": {
+  "names": [
+   "canada"
+  ],
+  "codes": [
+   "CA"
+  ],
+  "regulators": [
+   "FINTRAC",
+   "OSFI"
+  ]
+ },
+ "note": "native_id is the Justice Laws number ('P-24.501', 'SOR-2002-184'). Decimal section numbers are keyed with 'd' for the dot.",
+ "decimal_numbers": true,
+ "instruments": [
+  {
+   "native_id": "P-24.501",
+   "short_name": "PCMLTFA",
+   "aliases": [
+    "pcmltfa"
+   ],
+   "mode": "full",
+   "official_url": "https://laws-lois.justice.gc.ca/eng/acts/P-24.501/",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Proceeds of Crime (Money Laundering) and Terrorist Financing Act",
+   "scope": "Canadian AML law: reporting entities, identity verification, record keeping, suspicious transaction reports, FINTRAC, money services businesses",
+   "cite_id": "S.C. 2000, c. 17"
+  },
+  {
+   "native_id": "SOR-2002-184",
+   "short_name": "PCMLTFR",
+   "aliases": [
+    "pcmltfr",
+    "pcmltf regulations"
+   ],
+   "mode": "full",
+   "official_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-184/",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Proceeds of Crime (Money Laundering) and Terrorist Financing Regulations",
+   "scope": "Canadian AML regulations: large virtual currency transactions, travel rule, client identification, records",
+   "cite_id": "SOR/2002-184"
+  },
+  {
+   "native_id": "P-8.6",
+   "short_name": "PIPEDA",
+   "aliases": [
+    "pipeda"
+   ],
+   "mode": "full",
+   "official_url": "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Personal Information Protection and Electronic Documents Act",
+   "scope": "Canadian private-sector privacy law: consent, access, breach reporting, the Privacy Commissioner",
+   "cite_id": "S.C. 2000, c. 5"
+  },
+  {
+   "native_id": "R-7.36",
+   "short_name": "RPAA",
+   "aliases": [
+    "rpaa",
+    "retail payment activities act"
+   ],
+   "mode": "full",
+   "official_url": "https://laws-lois.justice.gc.ca/eng/acts/R-7.36/",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Retail Payment Activities Act",
+   "scope": "Canadian retail payments: registration of payment service providers, safeguarding of end-user funds, Bank of Canada supervision",
+   "cite_id": "S.C. 2021, c. 23, s. 177"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "jurisdiction": "au",
+ "code": "AU",
+ "suffix_upper": true,
+ "name": "Australia",
+ "adjective": "Australian",
+ "law_noun": "Australian Commonwealth law",
+ "source_name": "legislation.gov.au",
+ "licence": "au-frl",
+ "languages": {
+  "en": "English"
+ },
+ "official_languages": [
+  "en"
+ ],
+ "language_note": "",
+ "article_label": "Section {n}",
+ "id_label": "{id}",
+ "official_title": {
+  "template": "{title}"
+ },
+ "lead": "This is Australian law: {label} of the {act}.",
+ "lead_fallback": "This is Australian law: {label} of the {act}.",
+ "body_style": "lines",
+ "heading_style": "as_printed",
+ "anchor_urls": false,
+ "equivalent_with": "",
+ "translations": {},
+ "explain": true,
+ "id_style": "alias",
+ "cite_priority": 6,
+ "empty_text_is_repealed": false,
+ "search_stem": false,
+ "detect": {
+  "names": [
+   "australia"
+  ],
+  "codes": [
+   "AU"
+  ],
+  "regulators": [
+   "ASIC",
+   "AUSTRAC",
+   "APRA",
+   "OAIC"
+  ]
+ },
+ "note": "native_id is the Federal Register of Legislation title id; '<id>-sch1' holds the numbered clauses of Schedule 1.",
+ "instruments": [
+  {
+   "native_id": "C2004A03712",
+   "short_name": "Privacy Act 1988",
+   "aliases": [
+    "privacy act",
+    "privacy act 1988",
+    "au privacy act"
+   ],
+   "mode": "full",
+   "official_url": "https://www.legislation.gov.au/C2004A03712/latest",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Privacy Act 1988 (Cth)",
+   "scope": "Australian Privacy Act: personal information, credit reporting, notifiable data breaches, the Information Commissioner",
+   "cite_id": "Act No. 119 of 1988"
+  },
+  {
+   "native_id": "C2004A03712-sch1",
+   "short_name": "APPs",
+   "aliases": [
+    "app",
+    "apps",
+    "australian privacy principle",
+    "australian privacy principles"
+   ],
+   "mode": "full",
+   "official_url": "https://www.legislation.gov.au/C2004A03712/latest",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Australian Privacy Principles (Privacy Act 1988, Schedule 1)",
+   "scope": "Australian Privacy Principles: collection, use and disclosure, direct marketing, cross-border disclosure, security, access and correction",
+   "cite_id": "Privacy Act 1988, Sch. 1",
+   "unit": "APP"
+  },
+  {
+   "native_id": "C2006A00169",
+   "short_name": "AML/CTF Act",
+   "aliases": [
+    "aml/ctf act",
+    "aml ctf act",
+    "amlctf",
+    "aml/ctf",
+    "anti-money laundering act 2006"
+   ],
+   "mode": "full",
+   "official_url": "https://www.legislation.gov.au/C2006A00169/latest",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (Cth)",
+   "scope": "Australian AML/CTF Act: designated services including virtual asset services, customer due diligence, reporting, the travel rule, AUSTRAC",
+   "cite_id": "Act No. 169 of 2006"
+  }
+ ]
+}

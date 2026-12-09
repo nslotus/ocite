@@ -115,5 +115,19 @@ def fake_find(table: dict):
     return find
 
 
+def setUpModule() -> None:
+    # Searches are counted; keep that out of the real orders database.
+    from tempfile import mkdtemp
+    from unittest import mock
+
+    global _ORDERS
+    _ORDERS = mock.patch.dict(os.environ, {"ORDERS_DB": os.path.join(mkdtemp(), "orders.db")})
+    _ORDERS.start()
+
+
+def tearDownModule() -> None:
+    _ORDERS.stop()
+
+
 if __name__ == "__main__":
     unittest.main()

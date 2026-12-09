@@ -2,11 +2,10 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.nslotus/on-file",
   "title": "Ocite",
-  "description": "Cite held EU, Swiss, UK and US finance, payments, AML and privacy articles.",
+  "description": "Cite held EU, Swiss, UK, US and other finance, payments, AML and privacy articles.",
   "repository": {
     "url": "https://github.com/nslotus/ocite",
-    "source": "github",
-    "subfolder": "on-file"
+    "source": "github"
   },
   "version": "1.0.0",
   "packages": [
@@ -33,16 +32,10 @@
           "isSecret": true
         },
         {
-          "name": "CITE_PACK",
-          "description": "Path to pack.db. Defaults to data/pack.db beside the package.",
-          "isRequired": false,
-          "isSecret": false
-        },
-        {
-          "name": "X402_MODE",
-          "description": "demo, testnet, or mainnet. demo does not move funds.",
-          "default": "demo",
-          "isRequired": false,
+          "name": "CITE_REMOTE_URL",
+          "description": "The hosted Ocite MCP endpoint. The package holds no law text; it forwards each call here.",
+          "default": "https://ocite.blockchainlugano.ch/mcp",
+          "isRequired": true,
           "isSecret": false
         }
       ]
@@ -51,7 +44,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://onfile.example.com/mcp"
+      "url": "https://ocite.blockchainlugano.ch/mcp"
     }
   ]
 }

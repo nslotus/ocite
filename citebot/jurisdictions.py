@@ -77,6 +77,9 @@ class Jurisdiction:
     instruments: tuple[Instrument, ...]
     suffix_upper: bool = False  # UK/US print 302B, 174A; the pack keeps keys lower-case
     hyphen_digits: bool = False  # US: the pack keeps 78o-4 as 78o4; print it back as 78O-4
+    decimal_numbers: bool = False  # Canada: section 9.6 is kept as 9d6 and printed back as 9.6
+    superscript_numbers: bool = False  # Estonia: § 63¹ is kept as 63s1, apart from § 631
+    eu_member: bool = False  # a question naming this country searches EU law too
 
     def language_name(self, language: str) -> str:
         return self.languages.get(language, language or "the source language")
@@ -110,7 +113,7 @@ def _load_file(path: Path) -> Jurisdiction:
         equivalent_with=(raw.get("equivalent_with") or "").upper() or None, translations=raw.get("translations", {}),
         explain=bool(raw.get("explain", True)), id_style=raw["id_style"], cite_priority=int(raw.get("cite_priority", 9)),
         empty_text_is_repealed=bool(raw.get("empty_text_is_repealed")), search_stem=bool(raw.get("search_stem")),
-        detect=raw.get("detect", {}), instruments=tuple(instruments), suffix_upper=bool(raw.get("suffix_upper")), hyphen_digits=bool(raw.get("hyphen_digits")),
+        detect=raw.get("detect", {}), instruments=tuple(instruments), suffix_upper=bool(raw.get("suffix_upper")), hyphen_digits=bool(raw.get("hyphen_digits")), decimal_numbers=bool(raw.get("decimal_numbers")), superscript_numbers=bool(raw.get("superscript_numbers")), eu_member=bool(raw.get("eu_member")),
     )
 
 
@@ -193,6 +196,9 @@ def default_language(code: str) -> str:
     return "en" if "en" in item.official_languages else item.official_languages[0]
 
 
+_SUPERSCRIPT = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
 def article_label(code: str, article: str, instrument_id: str = "") -> str:
     """'Article 17', 'Art. 6', 'Section 19'. An instrument may name its own unit (UK GDPR: Article,
     MLR 2017: Regulation) in the registry; otherwise the jurisdiction's label is used."""
@@ -212,6 +218,10 @@ def article_label(code: str, article: str, instrument_id: str = "") -> str:
         shown = re.sub(r"^(\d+[a-z]+)(\d+)$", r"\1-\2", shown)
     if item is not None and item.suffix_upper:
         shown = shown.upper()
+    if item is not None and item.decimal_numbers:
+        shown = shown.replace("d", ".")
+    if item is not None and item.superscript_numbers:
+        shown = re.sub(r"s(\d+)$", lambda found: found.group(1).translate(_SUPERSCRIPT), shown)
     return style.format(n=shown)
 
 

@@ -93,7 +93,7 @@ def _licence_table(path: str, _stamp: int) -> dict:
         return {}
     try:
         rows = con.execute(
-            "select upper(w.jurisdiction), w.native_id, l.id, l.name, l.url, l.attribution, l.notice "
+            "select upper(w.jurisdiction), w.native_id, l.id, l.name, l.url, l.attribution, l.notice, e.fetched_at "
             "from licences l join expressions e on e.licence_id = l.id join works w on w.work_uri = e.work_uri "
             "where e.authoritative = 1 order by e.version_date"
         ).fetchall()
@@ -102,7 +102,9 @@ def _licence_table(path: str, _stamp: int) -> dict:
     finally:
         con.close()
     table: dict = {}
-    for jurisdiction, native_id, licence_id, name, url, attribution, notice in rows:
+    for jurisdiction, native_id, licence_id, name, url, attribution, notice, fetched_at in rows:
+        # A licence may ask for the day the text was downloaded (Australia's register does).
+        notice = (notice or "").replace("{downloaded}", str(fetched_at or "")[:10])
         row = {"id": licence_id, "name": name, "url": url, "attribution": attribution, "notice": notice}
         table[(jurisdiction, native_id)] = row
         table.setdefault((jurisdiction, ""), row)
@@ -115,7 +117,11 @@ def source_notice(jurisdiction: str, instrument_id: str | None = None) -> str:
     licence = licence_for(jurisdiction, instrument_id)
     notice = (licence.get("notice") or "").strip()
     attribution = (licence.get("attribution") or "").strip()
-    if attribution and attribution.split(",")[0].strip() not in notice:
+    name = attribution.split(",")[0].strip()
+    if attribution.startswith("Source:"):  # the label is added below; do not print it twice
+        attribution = attribution.removeprefix("Source:").strip()
+        name = name.removeprefix("Source:").split(" (")[0].strip()
+    if attribution and name not in notice:
         notice = f"{notice} Source: {attribution}.".strip()
     extra = " ".join(part for part in (_notice_extra(jurisdiction, instrument_id), _text_note(jurisdiction, instrument_id)) if part)
     return f"{notice} {extra}".strip() if extra else notice
