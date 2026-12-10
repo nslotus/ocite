@@ -31,7 +31,7 @@ class ApiTest(unittest.TestCase):
         self._saved = {name: os.environ.get(name) for name in (
             "CITE_PACK", "BILLING_DB", "ORDERS_DB", "X402_MODE", "X402_SETTLE",
             "X402_FACILITATOR_URL", "PAY_USDC_ADDRESS", "PAY_BASE_RPC",
-            "FREE_TIER_CALLS", "RATE_LIMIT_PER_MINUTE", "PRICE_CITE_USD", "TYPESAFE_API_KEY", "X402_ALLOW_UNSETTLED",
+            "FREE_TIER_CALLS", "RATE_LIMIT_PER_MINUTE", "PRICE_CITE_USD", "TYPESAFE_API_KEY", "X402_ALLOW_UNSETTLED", "X402_TOPUPS", "X402_POLYGON",
             "SELF_SERVE_FREE_CALLS", "SELF_SERVE_KEYS_PER_DAY", "SELF_SERVE_COSTLY_PER_KEY_DAY", "SELF_SERVE_COSTLY_PER_DAY",
         )}
         os.environ.pop("TYPESAFE_API_KEY", None)
@@ -153,6 +153,73 @@ class ApiTest(unittest.TestCase):
         topup = self.client.post("/v1/credits/topup", json={"asset": "USDC", "tx_hash": "0x" + "1" * 64}, headers=self.headers)
         self.assertEqual(topup.status_code, 403)
         self.assertIn("Do not send funds", topup.json()["detail"])
+
+    def test_mainnet_opens_payment_headers_but_not_top_ups(self) -> None:
+        """A transaction hash is public, so a top-up can be taken by whoever posts it first. Only the
+        signed payment header is tied to the payer, so mainnet opens that and keeps top-ups shut."""
+        from citebot.gate import payments_open, topups_open
+
+        os.environ.pop("X402_ALLOW_UNSETTLED")
+        os.environ.update({"X402_MODE": "mainnet", "X402_SETTLE": "1", "X402_FACILITATOR_URL": "http://127.0.0.1:9"})
+        self.assertTrue(payments_open())
+        self.assertFalse(topups_open())
+        refused = self.client.post("/v1/credits/topup", json={"asset": "USDC", "tx_hash": "0x" + "2" * 64}, headers=self.headers)
+        self.assertEqual(refused.status_code, 403)
+        self.assertIn("Do not send funds", refused.json()["detail"])
+        os.environ["X402_TOPUPS"] = "1"
+        self.assertTrue(topups_open())
+        os.environ["X402_MODE"] = "testnet"
+        self.assertFalse(topups_open())  # not on testnet, whatever the switch says
+
+    def test_the_quote_names_each_usdc_contract_as_it_signs(self) -> None:
+        """Both contracts report version 2, but name() is "USD Coin" on Base and "USDC" on Base Sepolia."""
+        from citebot.x402pay import requirements
+
+        for mode_name, expected in (("mainnet", "USD Coin"), ("testnet", "USDC")):
+            os.environ["X402_MODE"] = mode_name
+            extra = requirements(10_000, "https://example.test/v1/cite", "x")["accepts"][0]["extra"]
+            self.assertEqual((extra["name"], extra["version"]), (expected, "2"), mode_name)
+
+    def test_polygon_is_quoted_and_settled_on_its_own_chain(self) -> None:
+        from citebot import x402pay
+
+        os.environ.update({"X402_MODE": "mainnet", "X402_SETTLE": "1", "X402_FACILITATOR_URL": "http://127.0.0.1:9"})
+        self.assertEqual(list(x402pay.offered()), ["eip155:8453"])  # off until the switch is set
+        os.environ["X402_POLYGON"] = "1"
+        quoted = x402pay.requirements(10_000, "https://example.test/v1/cite", "x")["accepts"]
+        self.assertEqual([item["network"] for item in quoted], ["eip155:8453", "eip155:137"])
+        self.assertEqual(quoted[1]["asset"], x402pay.USDC_POLYGON)
+
+        def header(chosen: dict) -> str:
+            body = x402pay.decode_header(_signature(10_000, "ef"))
+            body["accepted"] = chosen
+            return x402pay.encode(body)
+
+        sent = []
+
+        def post(url: str, body: dict) -> dict:
+            sent.append(body["paymentRequirements"])
+            return {"isValid": True, "success": True, "transaction": "0xabc"}
+
+        with mock.patch.object(x402pay, "_post", side_effect=post):
+            paid = x402pay.accept(header(quoted[1]), 10_000)
+            self.assertEqual((paid.network, paid.settled), ("eip155:137", True))
+            self.assertEqual({(item["network"], item["asset"]) for item in sent}, {("eip155:137", x402pay.USDC_POLYGON)})
+            for wrong in ({**quoted[1], "asset": quoted[0]["asset"]}, {**quoted[1], "network": "eip155:1"}):
+                with self.assertRaises(x402pay.PaymentError):
+                    x402pay.accept(header(wrong), 10_000)
+            os.environ.pop("X402_POLYGON")
+            with self.assertRaises(x402pay.PaymentError):
+                x402pay.accept(header(quoted[1]), 10_000)
+
+    def test_agent_text_says_whether_paid_calls_are_open(self) -> None:
+        self.assertIn("Paid calls are not open yet", self.client.get("/llms.txt").text)
+        os.environ.update({"X402_MODE": "mainnet", "X402_SETTLE": "1", "X402_FACILITATOR_URL": "http://127.0.0.1:9"})
+        text = self.client.get("/llms.txt").text
+        self.assertIn("Paid calls are open", text)
+        self.assertIn("USDC on Base)", text)
+        self.assertNotIn("once paid calls open", text)
+        self.assertIn("top-ups are closed", text)
 
     def test_free_keys_have_a_daily_allowance_on_costly_routes(self) -> None:
         from citebot.billing import create_self_serve_key

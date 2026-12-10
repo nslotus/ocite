@@ -42,6 +42,15 @@ def payments_open() -> bool:
     return os.environ.get("X402_ALLOW_UNSETTLED", "").strip() == "1"
 
 
+def topups_open() -> bool:
+    """Prepaid top-ups credit whoever posts a transaction hash first, because a USDC transfer does not name
+    the key it was meant for. So they stay closed on mainnet until X402_TOPUPS=1 is set on purpose.
+    A payment header is different: the payer signs it for this service, so it cannot be taken by someone else."""
+    if os.environ.get("X402_ALLOW_UNSETTLED", "").strip() == "1":
+        return True
+    return payments_open() and os.environ.get("X402_TOPUPS", "").strip() == "1"
+
+
 def _limit(name: str, default: int) -> int:
     try:
         return max(0, int(os.environ.get(name, "").strip() or default))

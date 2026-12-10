@@ -27,11 +27,11 @@ from citebot.core import (
 )
 from citebot.envfile import load_env
 from citebot.extract import extract
-from citebot.gate import GateDenied, authenticate, charged_usd, collect, guard, payments_open
+from citebot.gate import GateDenied, authenticate, charged_usd, collect, guard, topups_open
 from citebot.pack import connect, pack_path, require_publishable, require_safe_demo, require_strict
 from citebot.pay import fetch_events, fetch_receipt_from, ton_address, ton_usd_price, usdc_address
 from citebot.pricing import quote_micro
-from citebot.x402pay import mode, settlement_enabled
+from citebot.x402pay import mode, offered, settlement_enabled
 
 try:
     from fastapi import FastAPI, File, Header, HTTPException, Query, Request, UploadFile
@@ -91,7 +91,7 @@ def create_app() -> FastAPI:
             "Names a held EU, Swiss, UK, US, Australian, Canadian, Liechtenstein, German, Austrian, Dutch or Estonian article. "
             + DISCLAIMER
             + " A miss is free. A hit costs the configured price, taken from the key's free calls. "
-            "Paid calls (prepaid balance, x402 USDC on Base) are not open yet."
+            + (f"Paid calls are open: x402, {_chains()}." if _paid_open() else "Paid calls are not open yet.")
         ),
     )
     app.add_middleware(
@@ -183,7 +183,7 @@ def create_app() -> FastAPI:
 
     @app.post("/v1/keys", tags=["account"])
     def new_key(body: KeyIn) -> dict:
-        """Get an API key with a few free calls. Paid calls are not open yet."""
+        """Get an API key with a few free calls. See /llms.txt for whether paid calls are open."""
         if mode() == "demo":
             # Demo mode accepts unsigned payments, so no key is issued on a demo server.
             raise GateDenied(503, "Key issuing is closed on a server in demo mode.")
@@ -198,7 +198,10 @@ def create_app() -> FastAPI:
             status_code=201,
             content={
                 "api_key": token,
-                "note": "Shown once. Send it as 'Authorization: Bearer <key>' or 'X-API-Key'. It has a small number of free calls; paid calls and top-ups are not open yet, so do not send funds.",
+                "note": "Shown once. Send it as 'Authorization: Bearer <key>' or 'X-API-Key'. It has a small number of free calls. " + (
+                    f"After them, pay per call with x402 ({_chains()}). Do not send funds to any address directly; top-ups are closed."
+                    if _paid_open() else "Paid calls and top-ups are not open yet, so do not send funds."
+                ),
                 "account": _account(key),
                 "disclaimer": DISCLAIMER,
             },
@@ -217,7 +220,7 @@ def create_app() -> FastAPI:
         x_api_key: str | None = Header(default=None),
     ) -> dict:
         key = _key(authorization, x_api_key)
-        if not payments_open():
+        if not topups_open():
             log_request(key.prefix, "/v1/credits/topup", 403, 0, "topup_closed")
             raise GateDenied(403, "Top-ups are not open yet. Do not send funds.")
         asset = body.asset.strip().upper()
@@ -516,13 +519,28 @@ def _llms_text() -> str:
         "## Get a key\n"
         "\n"
         "- POST /v1/keys returns a key with a small number of free calls (when the operator has opened it). Send the key as 'Authorization: Bearer <key>' or 'X-API-Key'.\n"
-        "- Paid calls are not open yet: when the free calls are used up, calls that cost money are refused. Do not send funds to any address; top-ups are closed.\n"
+        + (
+            "- Paid calls are open: when the free calls are used up, a call that costs money answers 402 with an x402 quote. "
+            f"Sign it ({_chains()}) and send it as the PAYMENT-SIGNATURE header. Do not send funds to any address directly; top-ups are closed.\n"
+            if _paid_open() else
+            "- Paid calls are not open yet: when the free calls are used up, calls that cost money are refused. Do not send funds to any address; top-ups are closed.\n"
+        )
+        +
         "- Free keys also have a small daily allowance for search and document matching.\n"
         "\n"
-        f"## Prices (USD per successful call, once paid calls open)\n\n- cite {prices['cite']}\n- match {prices['match']}\n- compare {prices['compare']}\n- search preview free; misses free\n\n"
+        f"## Prices (USD per successful call{'' if _paid_open() else ', once paid calls open'})\n\n- cite {prices['cite']}\n- match {prices['match']}\n- compare {prices['compare']}\n- search preview free; misses free\n\n"
         "## Links\n\n- /docs\n- /openapi.json\n- /mcp (MCP over HTTP)\n- /v1/instruments\n\n"
         "## Limits\n\n" + DISCLAIMER + "\n"
     )
+
+
+def _paid_open() -> bool:
+    """What the text served to agents says. The real state only, never the local test override."""
+    return mode() == "mainnet" and settlement_enabled()
+
+
+def _chains() -> str:
+    return "USDC on " + " or ".join({"eip155:8453": "Base", "eip155:137": "Polygon"}.get(chain, chain) for chain in offered())
 
 
 def _key(authorization: str | None, x_api_key: str | None) -> Key:

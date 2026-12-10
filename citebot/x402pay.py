@@ -23,14 +23,23 @@ USDC_SEPOLIA = "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
 DEMO_PAYTO = "0x000000000000000000000000000000000000dEaD"
 _MAINNET_NETWORK = "eip155:8453"
 _TESTNET_NETWORK = "eip155:84532"
+_POLYGON_NETWORK = "eip155:137"
+# Circle's own USDC on Polygon (name() "USD Coin", version 2, EIP-3009). Not the older bridged USDC.e.
+USDC_POLYGON = "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359"
 _SIG = re.compile(r"^0x[0-9a-fA-F]{130}$")
 _ADDR = re.compile(r"^0x[0-9a-fA-F]{40}$")
+
+# The EIP-712 domain name each USDC contract signs under (its name()). It differs between the two
+# chains, and a payer who signs under the wrong one is rejected as an invalid signature.
+_USDC_NAME = {_MAINNET_NETWORK: "USD Coin", _TESTNET_NETWORK: "USDC", _POLYGON_NETWORK: "USD Coin"}
 
 _NETWORK_ALIASES = {
     "eip155:84532": _TESTNET_NETWORK,
     "base-sepolia": _TESTNET_NETWORK,
     "eip155:8453": _MAINNET_NETWORK,
     "base": _MAINNET_NETWORK,
+    "eip155:137": _POLYGON_NETWORK,
+    "polygon": _POLYGON_NETWORK,
 }
 
 
@@ -63,6 +72,15 @@ def network() -> str:
 
 def asset() -> str:
     return USDC_BASE if mode() == "mainnet" else USDC_SEPOLIA
+
+
+def offered() -> dict[str, str]:
+    """Network -> USDC contract for every way this service takes a payment. The first is the default.
+    Polygon is offered only on mainnet and only when X402_POLYGON=1."""
+    options = {network(): asset()}
+    if mode() == "mainnet" and os.environ.get("X402_POLYGON", "").strip() == "1":
+        options[_POLYGON_NETWORK] = USDC_POLYGON
+    return options
 
 
 def pay_to() -> str:
@@ -103,17 +121,18 @@ def requirements(amount_micro: int, resource_url: str, description: str) -> dict
         "accepts": [
             {
                 "scheme": "exact",
-                "network": network(),
+                "network": chain,
                 "amount": str(amount_micro),
-                "asset": asset(),
+                "asset": token,
                 "payTo": destination,
                 "maxTimeoutSeconds": 300,
                 "extra": {
-                    "name": "USDC",
+                    "name": _USDC_NAME[chain],
                     "version": "2",
                     "assetTransferMethod": "eip3009",
                 },
             }
+            for chain, token in offered().items()
         ],
     }
 
@@ -177,8 +196,10 @@ def accept(header: str, amount_micro: int, *, now: int | None = None) -> Accepte
         raise PaymentError("The payment nonce is missing.")
     chosen = payload.get("accepted") if isinstance(payload.get("accepted"), dict) else {}
     chosen_network = _NETWORK_ALIASES.get(str(chosen.get("network") or network()).lower(), str(chosen.get("network") or ""))
-    if chosen.get("network") and chosen_network != network():
+    if chosen_network not in offered():
         raise PaymentError("The payment network does not match the quote.")
+    if chosen.get("asset") and str(chosen["asset"]).lower() != offered()[chosen_network].lower():
+        raise PaymentError("The payment token does not match the quote.")
     if chosen_network == _MAINNET_NETWORK and mode() != "mainnet":
         raise PaymentError("Mainnet payments are refused in this mode.")
     scheme = str(chosen.get("scheme") or "exact")
@@ -187,12 +208,12 @@ def accept(header: str, amount_micro: int, *, now: int | None = None) -> Accepte
     settled = False
     transaction = ""
     if settlement_enabled():
-        settled, transaction = _facilitate(payload, amount_micro)
+        settled, transaction = _facilitate(payload, amount_micro, chosen_network)
     return AcceptedPayment(
         nonce=nonce.lower(),
         payer=payer,
         amount=str(paid),
-        network=network(),
+        network=chosen_network,
         settled=settled,
         transaction=transaction,
     )
@@ -220,12 +241,13 @@ def _join_signature(parts: dict) -> str:
     return "0x" + r + s + f"{v:02x}"
 
 
-def _facilitate(payload: dict, amount_micro: int) -> tuple[bool, str]:
+def _facilitate(payload: dict, amount_micro: int, chain: str) -> tuple[bool, str]:
     """Ask a facilitator to verify and settle. Not used in demo mode."""
     if mode() != "mainnet" and network() == _MAINNET_NETWORK:
         raise PaymentError("Refusing to settle mainnet from this mode.")
     base = os.environ.get("X402_FACILITATOR_URL", "").strip().rstrip("/")
-    requirement = requirements(amount_micro, payload.get("resource", {}).get("url", ""), "Ocite")["accepts"][0]
+    quoted = requirements(amount_micro, payload.get("resource", {}).get("url", ""), "Ocite")["accepts"]
+    requirement = next(item for item in quoted if item["network"] == chain)
     body = {"x402Version": X402_VERSION, "paymentPayload": payload, "paymentRequirements": requirement}
     verified = _post(base + "/verify", body)
     if not verified.get("isValid"):
