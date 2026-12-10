@@ -131,8 +131,69 @@ _PARSERS = {"celex": _parse_celex, "sr": _parse_sr, "law_number": _parse_number,
 
 
 def cite(text: str) -> Named | None:
-    """The held article a typed citation names, or a button's '<native id> <stored key>'."""
-    return _cite_typed(text) or _cite_stored(text)
+    """The held article a typed citation names, or a button's '<native id> <stored key>'.
+    What is typed is read as written first; only on a miss is it read the looser ways
+    people write citations ('Art. 17(1) of the GDPR')."""
+    found = _cite_typed(text) or _cite_stored(text)
+    if found is not None:
+        return found
+    for candidate in _readings(text):
+        found = _cite_typed(candidate) or _cite_principle(candidate)
+        if found is not None:
+            return found
+    return None
+
+
+_UNIT = r"(?:art(?:icle)?|s(?:ec(?:tion)?)?|reg(?:ulation)?|clause|§)"
+_NUMBER_FIRST = re.compile(
+    rf"^(?:{_UNIT}\.?\s*)?(?P<number>\d+[a-z]*(?:\.\d+)*)\s+(?P<name>[^\d\s].*)$", re.IGNORECASE)
+_SUBDIVISION = re.compile(r"\s+(?:abs|para(?:graph)?|lit|point)\.?\s*[0-9a-z]{1,3}\b", re.IGNORECASE)
+
+
+def _readings(text: str) -> list[str]:
+    """Other ways to read what was typed, most literal first. None of them changes the
+    article number: they move the act's name to the front and drop paragraph numbers."""
+    plain = re.sub(r"^\s*/cite(?:@\w+)?\s+", "", text)
+    plain = re.sub(r"[,;]|\bof the\b|\bof\b", " ", plain, flags=re.IGNORECASE)
+    plain = re.sub(r"(?<=\d)[a-z]?(?:\s?\([0-9a-z]{1,4}\))+", lambda m: m.group(0).split("(")[0].strip(), plain)
+    plain = " ".join(_SUBDIVISION.sub("", plain).split()).rstrip(".")
+    out = [plain]
+    moved = _NUMBER_FIRST.match(plain)
+    if moved:
+        out.append(f"{moved.group('name')} {moved.group('number')}")
+    for reading in list(out):
+        glued = re.fullmatch(r"([A-Za-z]{3,})(\d+[a-z]?)", reading)
+        if glued:
+            out.append(f"{glued.group(1)} {glued.group(2)}")
+        part = re.fullmatch(r"(?:§\s*)?((?:10|5|8)\d\d\.\d+)", reading)
+        if part:
+            out.append(f"31 CFR {part.group(1)}")
+        # 'GDPR 17.1' is paragraph 1 of Article 17. Where the country numbers its sections
+        # with dots (Canada's 9.6) the dot is part of the number and stays.
+        dotted = re.fullmatch(rf"(.+?)\s+(?:{_UNIT}\.?\s*)?(\d+[a-z]*)(?:\.\d+)+", reading, re.IGNORECASE)
+        if dotted and _named_without_dots(dotted.group(1)):
+            out.append(f"{dotted.group(1)} {dotted.group(2)}")
+    return list(dict.fromkeys(out))
+
+
+def _named_without_dots(name: str) -> bool:
+    return any(_named(item.code, name) for item in jurisdictions.all_jurisdictions() if not item.decimal_numbers)
+
+
+# PIPEDA's Schedule 1 is cited by its clause alone ('PIPEDA 4.3'), also as 'principle 3' or
+# '1.4.3' (Schedule 1, clause 4.3). A section of the Act with the same number wins ('4.1').
+_PRINCIPLE = re.compile(
+    r"^pipeda\s+(?:(?:schedule|sch\.?)\s*1\s+)?(?:principle\s+(?P<principle>\d{1,2})|"
+    r"(?:(?:principle|clause|s|sec(?:tion)?)\.?\s*)?(?:1\.)?4\.(?P<clause>\d{1,2})(?:\.\d+)*)$",
+    re.IGNORECASE)
+
+
+def _cite_principle(text: str) -> Named | None:
+    found = _PRINCIPLE.match(text)
+    if found is None:
+        return None
+    number = int(found.group("principle") or found.group("clause"))
+    return _fetch("CA", "P-8.6-sch1", f"4d{number}")
 
 
 def _cite_stored(text: str) -> Named | None:

@@ -6,7 +6,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from citebot import jurisdictions, lookup
-from citebot.ingest.ca_justice import sections
+from citebot.ingest.ca_justice import principles, sections
 
 _XML = """<Statute><Body>
 <Section><MarginalNote>Compliance program</MarginalNote><Label>9.6</Label>
@@ -26,6 +26,35 @@ class CaConverterTest(unittest.TestCase):
         held = sections(ET.fromstring(_XML))
         self.assertEqual([(n, h) for n, h, _t in held], [("9.6", "Compliance program")])
         self.assertEqual(held[0][2], "(1) Every entity shall:\n(a) do this;\n(c) do that.")
+
+
+_SCHEDULES = """<Statute>
+<Schedule><ScheduleFormHeading><Label>SCHEDULE 2</Label></ScheduleFormHeading>
+ <DocumentInternal><GroupHeading><TitleText>9.9 Not this one</TitleText></GroupHeading>
+  <Provision><Text>other</Text></Provision></DocumentInternal></Schedule>
+<Schedule><ScheduleFormHeading><Label>SCHEDULE 1</Label></ScheduleFormHeading><DocumentInternal>
+ <GroupHeading><TitleText>4.1 Principle 1 - Accountability</TitleText></GroupHeading>
+ <Provision><Text>An organization is responsible.</Text></Provision>
+ <Provision><Text><Emphasis>4.1.1</Emphasis></Text>
+  <Provision><Text>It includes</Text>
+   <Provision><Label>(a)</Label><Text>procedures.</Text></Provision></Provision></Provision>
+ <Provision><Text>Note: There are exceptions.</Text></Provision>
+ <GroupHeading><TitleText>4.10 Principle 10 - Challenging Compliance</TitleText></GroupHeading>
+ <Provision><Text>Complain.</Text></Provision>
+</DocumentInternal></Schedule></Statute>"""
+
+
+class CaScheduleTest(unittest.TestCase):
+    def test_only_schedule_one_with_its_numbers_and_letters(self) -> None:
+        held = principles(ET.fromstring(_SCHEDULES))
+        self.assertEqual([n for n, _h, _t in held], ["4.1", "4.10"])
+        self.assertEqual(held[0][2], "An organization is responsible.\n4.1.1 It includes\n(a) procedures."
+                                     "\nNote: There are exceptions.")
+
+    def test_the_schedule_is_cited_by_its_own_name(self) -> None:
+        self.assertEqual(lookup._parse_alias("CA", "PIPEDA Schedule 1 4.3"), ("P-8.6-sch1", "4d3"))
+        self.assertEqual(lookup._parse_alias("CA", "PIPEDA 4.01"), ("P-8.6", "4d01"))
+        self.assertEqual(jurisdictions.article_label("CA", "4d3", "P-8.6-sch1"), "Clause 4.3")
 
 
 class CaCitationTest(unittest.TestCase):

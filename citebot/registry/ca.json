@@ -90,6 +90,24 @@
    "cite_id": "S.C. 2000, c. 5"
   },
   {
+   "native_id": "P-8.6-sch1",
+   "short_name": "PIPEDA Schedule 1",
+   "aliases": [
+    "pipeda schedule 1",
+    "pipeda sch 1",
+    "pipeda sch. 1",
+    "pipeda principles"
+   ],
+   "mode": "full",
+   "official_url": "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/",
+   "required": true,
+   "max_age_days": 400,
+   "title_en": "Principles for the Protection of Personal Information (PIPEDA, Schedule 1)",
+   "scope": "Canadian privacy principles: accountability, consent, limiting collection and use, safeguards, openness, individual access, transfers to processors",
+   "cite_id": "S.C. 2000, c. 5, Sch. 1",
+   "unit": "Clause"
+  },
+  {
    "native_id": "R-7.36",
    "short_name": "RPAA",
    "aliases": [
